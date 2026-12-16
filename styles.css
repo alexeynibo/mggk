@@ -979,6 +979,7 @@ button {
   border-radius: 50%;
   padding: 3px;
   background: radial-gradient(circle at 0% 100%, #fff2cb 0%, #cd8f1c 54%, #dda133 58%, #fff2cb 99%);
+  transform: rotate(var(--ring-angle, 0deg));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -1707,8 +1708,7 @@ button {
     left: 100%;
     top: 50%;
     transform: translateY(-50%);
-    width: 765px;
-    max-width: calc(100vw - 100%);
+    width: min(765px, calc((100vw - 100%) / 2));
     padding: 0 24px;
     box-sizing: border-box;
     display: flex;

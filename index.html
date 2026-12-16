@@ -14,6 +14,7 @@
         document.documentElement.classList.add('skip-intro');
       } else {
         sessionStorage.setItem('mgkk_intro_seen', '1');
+        document.documentElement.classList.add('intro-lock');
       }
     })();
   </script>
@@ -46,6 +47,10 @@
     .skip-intro .preloader,
     .skip-intro .intro-overlay {
       display: none !important;
+    }
+    .intro-lock .screen-scroll {
+      overflow: hidden !important;
+      touch-action: none;
     }
     .preloader-inner {
       display: flex;
@@ -472,6 +477,7 @@
       function removeIntro() {
         if (introFinished) return;
         introFinished = true;
+        document.documentElement.classList.remove('intro-lock');
         clearTimeout(safetyTimer);
         cancelAnimationFrame(introRaf);
         overlay.hidden = true;
@@ -536,6 +542,7 @@
       if (skipBtn) {
         skipBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          document.documentElement.classList.remove('intro-lock');
           fadeOutIntro(true);
         });
       }
@@ -549,6 +556,9 @@
         }
       }, 8000);
     })();
+
+    const appScreen = document.querySelector('.app-screen');
+    const screenScroll = document.querySelector('.screen-scroll');
 
     if (window.LiquidGlass) {
       LiquidGlass.createLiquidGlass(document.querySelector('.bottom-nav'), {
@@ -735,6 +745,40 @@
         ]
       }
     ];
+    const servicesSlider = document.querySelector('.services-slider');
+    if (servicesSlider && screenScroll) {
+      const rings = Array.from(servicesSlider.querySelectorAll('.service-circle')).map((el, i) => ({
+        el,
+        phase: i * 57,
+        speed: 0.55 + (i % 3) * 0.2,
+        current: i * 57,
+        target: i * 57
+      }));
+      let ringRaf = 0;
+
+      function updateRingTargets() {
+        const scrollY = screenScroll.scrollTop;
+        rings.forEach((ring) => {
+          ring.target = scrollY * ring.speed + ring.phase;
+        });
+        if (!ringRaf) ringRaf = requestAnimationFrame(renderRings);
+      }
+
+      function renderRings() {
+        ringRaf = 0;
+        let moving = false;
+        rings.forEach((ring) => {
+          ring.current += (ring.target - ring.current) * 0.14;
+          if (Math.abs(ring.target - ring.current) > 0.1) moving = true;
+          ring.el.style.setProperty('--ring-angle', `${ring.current.toFixed(2)}deg`);
+        });
+        if (moving) ringRaf = requestAnimationFrame(renderRings);
+      }
+
+      screenScroll.addEventListener('scroll', updateRingTargets, { passive: true });
+      updateRingTargets();
+    }
+
     const cSlider = document.getElementById('conciergeSlider');
     if (cSlider) {
       const copies = 3;
@@ -854,8 +898,6 @@
     }
 
     const notesMedia = window.matchMedia('(min-width: 1100px)');
-    const appScreen = document.querySelector('.app-screen');
-    const screenScroll = document.querySelector('.screen-scroll');
     let notesCleanup = null;
 
     function initScreenNotes() {
@@ -970,6 +1012,10 @@
       }
 
       function onWindowWheel(e) {
+        if (document.documentElement.classList.contains('intro-lock')) {
+          e.preventDefault();
+          return;
+        }
         if (e.ctrlKey || e.target.closest('.promo-list, .services-slider, .concierge-slider')) return;
         if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
         e.preventDefault();
