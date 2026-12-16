@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>МГГК — Записи</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="liquid-glass.css">
+</head>
+<body>
+  <main class="app-screen">
+    <div class="screen-scroll subpage-scroll">
+      <header class="subpage-header">
+        <a href="index.html" class="club-brand" aria-label="МГГК — на главную">
+          <img src="logo.webp" alt="" class="club-crest" width="173" height="200">
+          <div class="club-titles">
+            <div class="club-name">МГГК</div>
+            <div class="club-sub">EST 1987 MOSCOW</div>
+          </div>
+        </a>
+        <a href="tel:+74952780202" class="icon-btn call-btn" aria-label="Позвонить в клуб: +7 (495) 278-02-02">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+      </header>
+
+      <a href="booking-new.html" class="primary-cta booking-cta" style="margin-bottom: var(--block-gap);">
+        Новая запись
+      </a>
+
+      <div class="segmented" role="tablist" aria-label="Период записей">
+        <button type="button" class="segment-btn active" id="tabUpcoming" role="tab" aria-selected="true">Предстоящие</button>
+        <button type="button" class="segment-btn" id="tabPast" role="tab" aria-selected="false">Прошедшие</button>
+      </div>
+
+      <div class="calendar-strip" aria-label="Даты в декабре">
+        <div class="cal-day">
+          <span class="cal-weekday">Ср</span>
+          <span class="cal-num">16</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot cal-dot-empty"></span>
+        </div>
+        <div class="cal-day">
+          <span class="cal-weekday">Чт</span>
+          <span class="cal-num">17</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot cal-dot-empty"></span>
+        </div>
+        <div class="cal-day">
+          <span class="cal-weekday">Пт</span>
+          <span class="cal-num">18</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot cal-dot-empty"></span>
+        </div>
+        <div class="cal-day active">
+          <span class="cal-weekday">Сб</span>
+          <span class="cal-num">19</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot"></span>
+        </div>
+        <div class="cal-day">
+          <span class="cal-weekday">Вс</span>
+          <span class="cal-num">20</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot"></span>
+        </div>
+        <div class="cal-day">
+          <span class="cal-weekday">Пн</span>
+          <span class="cal-num">21</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot cal-dot-empty"></span>
+        </div>
+        <div class="cal-day">
+          <span class="cal-weekday">Вт</span>
+          <span class="cal-num">22</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot cal-dot-empty"></span>
+        </div>
+        <div class="cal-day">
+          <span class="cal-weekday">Ср</span>
+          <span class="cal-num">23</span>
+          <span class="cal-month">дек</span>
+          <span class="cal-dot"></span>
+        </div>
+      </div>
+
+      <div id="upcomingBookings">
+        <article class="booking-item">
+          <div class="booking-date">
+            <div class="booking-day">19</div>
+            <div class="booking-month">дек</div>
+          </div>
+          <div class="booking-info">
+            <div class="booking-top-row">
+              <div>
+                <div class="booking-service">Поле для гольфа · 9&nbsp;лунок</div>
+                <div class="booking-time">09:00 — 11:30</div>
+              </div>
+              <span class="badge badge-ok">Подтверждено</span>
+            </div>
+            <div class="booking-meta">1-й ти-тайм · 2 игрока: вы и&nbsp;Игорь Волков</div>
+            <div class="chip-row chip-row-flush">
+              <a href="booking-new.html?reschedule=1&service=field" class="action-chip">Перенести</a>
+              <a href="booking-new.html?service=field" class="action-chip">+ Гость</a>
+              <button type="button" class="action-chip">В календарь</button>
+              <button type="button" class="action-chip">Отменить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="booking-item">
+          <div class="booking-date">
+            <div class="booking-day">20</div>
+            <div class="booking-month">дек</div>
+          </div>
+          <div class="booking-info">
+            <div class="booking-top-row">
+              <div>
+                <div class="booking-service">Урок с&nbsp;тренером</div>
+                <div class="booking-time">18:30 — 19:30</div>
+              </div>
+              <span class="badge badge-ok">Оплачено</span>
+            </div>
+            <div class="booking-meta">Алексей Смирнов · Рейндж, помост №&nbsp;2</div>
+            <div class="chip-row chip-row-flush">
+              <a href="booking-new.html?reschedule=1&service=coach" class="action-chip">Перенести</a>
+              <button type="button" class="action-chip">В календарь</button>
+              <button type="button" class="action-chip">Отменить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="booking-item">
+          <div class="booking-date">
+            <div class="booking-day">23</div>
+            <div class="booking-month">дек</div>
+          </div>
+          <div class="booking-info">
+            <div class="booking-top-row">
+              <div>
+                <div class="booking-service">Village Kitchen · ужин</div>
+                <div class="booking-time">19:30</div>
+              </div>
+              <span class="badge badge-ok">Столик ждёт</span>
+            </div>
+            <div class="booking-meta">Зал «Ротонда» · 3 персоны · скидка члена −10&nbsp;%</div>
+            <div class="chip-row chip-row-flush">
+              <a href="booking-new.html?reschedule=1&service=restaurant" class="action-chip">Перенести</a>
+              <button type="button" class="action-chip">Отменить</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="pastBookings" hidden>
+        <article class="booking-item">
+          <div class="booking-date">
+            <div class="booking-day">12</div>
+            <div class="booking-month">дек</div>
+          </div>
+          <div class="booking-info">
+            <div class="booking-top-row">
+              <div>
+                <div class="booking-service">Тренировка на рейндже</div>
+                <div class="booking-time">18:00 — 19:00</div>
+              </div>
+              <span class="badge badge-ok">Завершено</span>
+            </div>
+            <div class="booking-meta">Помост №&nbsp;7 · 2 000&nbsp;₽ · чек отправлен на&nbsp;e-mail</div>
+          </div>
+        </article>
+        <article class="booking-item">
+          <div class="booking-date">
+            <div class="booking-day">05</div>
+            <div class="booking-month">дек</div>
+          </div>
+          <div class="booking-info">
+            <div class="booking-top-row">
+              <div>
+                <div class="booking-service">Симулятор Golfzon Vision</div>
+                <div class="booking-time">19:00 — 20:30</div>
+              </div>
+              <span class="badge badge-ok">Завершено</span>
+            </div>
+            <div class="booking-meta">Зимний центр · отменено за 26 часов без штрафа</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub-card-dark">
+        <div class="sub-label">Гостевые приглашения</div>
+        <div class="sub-title">3 из 5 гостей в декабре</div>
+        <div class="quota-bar"><div class="quota-fill"></div></div>
+        <div class="sub-text">Осталось 2 приглашения. Гостю клуба — скидка 15&nbsp;% на игру.</div>
+        <div class="guest-row">
+          <span>Игорь Волков · 19 дек, поле</span>
+          <span class="badge badge-ok">Пропуск активен</span>
+        </div>
+        <div class="guest-row">
+          <span>Дмитрий Орлов · 23 дек, ресторан</span>
+          <span class="badge badge-ok">Подтверждён</span>
+        </div>
+        <div class="chip-row">
+          <a href="assistant.html" class="action-chip action-chip-dark">Пригласить гостя</a>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-label">Подсказка консьержа</div>
+        <div class="sub-text">В понедельник тренировочное поле открыто с&nbsp;12:00 до&nbsp;21:00. Для утренней тренировки в начале недели подберём симулятор Golfzon.</div>
+      </div>
+
+      <p class="sub-text footnote">Отмена без штрафа — не&nbsp;позднее чем за&nbsp;12 часов до начала визита. При поздней отмене условия возврата зависят от типа услуги.</p>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 19.5H5.5C4.94772 19.5 4.5 19.0523 4.5 18.5V11.9346C4.5 11.6574 4.61505 11.3926 4.81768 11.2035L11.3177 5.13683C11.7019 4.77824 12.2981 4.77824 12.6823 5.13683L19.1823 11.2035C19.385 11.3926 19.5 11.6574 19.5 11.9346V18.5C19.5 19.0523 19.0523 19.5 18.5 19.5H14.5V14.5H9.5V19.5Z"/></svg>
+        <span class="nav-label">Главная</span>
+      </a>
+      <a href="bookings.html" class="nav-item active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5C18.1046 5 19 5.89543 19 7V17C19 18.1046 18.1046 19 17 19H7C5.89543 19 5 18.1046 5 17V7C5 5.89543 5.89543 5 7 5H17ZM9 12C8.44772 12 8 12.4477 8 13C8 13.5523 8.44772 14 9 14H13C13.5523 14 14 13.5523 14 13C14 12.4477 13.5523 12 13 12H9ZM9 8C8.44772 8 8 8.44772 8 9C8 9.55228 8.44772 10 9 10H15C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8H9Z"/></svg>
+        <span class="nav-label">Записи</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.81449 16.3443C1.7285 14.2884 1.7285 9.71154 2.81449 7.65573C3.0577 7.19534 3.57753 6.99033 4.09596 7.03876C5.49574 7.16951 7.39652 7.66653 9.24028 9.05268C9.43438 9.19861 9.48805 9.4681 9.40127 9.6949C9.23285 10.1351 9 10.9361 9 12C9 13.0639 9.23285 13.8649 9.40127 14.3051C9.48805 14.5319 9.43438 14.8014 9.24028 14.9473C7.39651 16.3335 5.49573 16.8305 4.09596 16.9612C3.57753 17.0097 3.05769 16.8047 2.81449 16.3443Z"/><path d="M21.1855 16.3443C22.2715 14.2884 22.2715 9.71154 21.1855 7.65573C20.9423 7.19534 20.4225 6.99033 19.904 7.03876C18.5043 7.16951 16.6035 7.66653 14.7597 9.05268C14.5656 9.19861 14.512 9.4681 14.5987 9.6949C14.7672 10.1351 15 10.9361 15 12C15 13.0639 14.7672 13.8649 14.5987 14.3051C14.512 14.5319 14.5656 14.8014 14.7597 14.9473C16.6035 16.3335 18.5043 16.8305 19.904 16.9612C20.4225 17.0097 20.9423 16.8047 21.1855 16.3443Z"/><path d="M10.3607 9.8356C10.4411 9.35341 10.8583 9 11.3471 9H12.6529C13.1417 9 13.5589 9.35341 13.6393 9.8356L13.863 11.178C13.9537 11.7222 13.9537 12.2778 13.863 12.822L13.6393 14.1644C13.5589 14.6466 13.1417 15 12.6529 15H11.3471C10.8583 15 10.4411 14.6466 10.3607 14.1644L10.137 12.822C10.0463 12.2778 10.0463 11.7222 10.137 11.178L10.3607 9.8356Z"/></svg>
+        <span class="nav-label">Консьерж</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M12 15C9.76211 15 7.12357 15.4006 5.87761 17.6365C5.61987 18.099 5.8861 18.6456 6.39622 18.7874C7.45885 19.0829 9.41658 19.5 12 19.5C14.5834 19.5 16.5411 19.0829 17.6038 18.7874C18.1139 18.6456 18.3801 18.099 18.1224 17.6365C16.8764 15.4006 14.2379 15 12 15Z"/></svg>
+        <span class="nav-label">Профиль</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="liquid-glass.js"></script>
+  <script>
+    if (window.LiquidGlass) {
+      LiquidGlass.createLiquidGlass(document.querySelector('.bottom-nav'), {
+        radius: 32, rim: 1.15, blur: 24, saturate: 1.35, reflect: true, promote: '.screen-scroll'
+      });
+    }
+
+    const tabUpcoming = document.getElementById('tabUpcoming');
+    const tabPast = document.getElementById('tabPast');
+    const upcoming = document.getElementById('upcomingBookings');
+    const past = document.getElementById('pastBookings');
+
+    function switchTab(showPast) {
+      tabUpcoming.classList.toggle('active', !showPast);
+      tabPast.classList.toggle('active', showPast);
+      tabUpcoming.setAttribute('aria-selected', String(!showPast));
+      tabPast.setAttribute('aria-selected', String(showPast));
+      upcoming.hidden = showPast;
+      past.hidden = !showPast;
+    }
+    tabUpcoming.addEventListener('click', () => switchTab(false));
+    tabPast.addEventListener('click', () => switchTab(true));
+  </script>
+</body>
+</html>

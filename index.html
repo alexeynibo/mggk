@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>МГГК — Личный кабинет</title>
+  <script>
+    (function () {
+      const nav = performance.getEntriesByType('navigation')[0];
+      const isReload = nav && nav.type === 'reload';
+      const isInternal = document.referrer && new URL(document.referrer).origin === location.origin;
+      const seen = sessionStorage.getItem('mgkk_intro_seen') === '1';
+      if (!isReload && (seen || isInternal)) {
+        document.documentElement.classList.add('skip-intro');
+      } else {
+        sessionStorage.setItem('mgkk_intro_seen', '1');
+      }
+    })();
+  </script>
+  <link rel="preload" as="image" href="logo.webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/RobotoSlab-700-cyrillic.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="liquid-glass.css">
+  <style>
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 10000;
+      background: radial-gradient(130% 95% at 18% 12%, #1f1f1f 0%, #161616 48%, #101010 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-sizing: border-box;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+    .preloader.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .skip-intro .preloader,
+    .skip-intro .intro-overlay {
+      display: none !important;
+    }
+    .preloader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .preloader-crest {
+      width: 80px;
+      height: auto;
+      display: block;
+    }
+    .preloader-pct {
+      margin-top: 18px;
+      font-family: "Inter", -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img src="logo.webp" alt="" class="preloader-crest" width="173" height="200">
+      <div class="preloader-pct" id="preloaderPct">0%</div>
+    </div>
+  </div>
+  <main class="app-screen">
+    <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+      <video class="intro-video intro-video-bg" id="introVideoBg" muted playsinline preload="auto"></video>
+      <video class="intro-video intro-video-fg" id="introVideo" muted playsinline preload="auto"></video>
+      <button type="button" class="intro-skip-btn" id="introSkipBtn"><span>Пропустить</span></button>
+    </div>
+    <div class="screen-scroll">
+      <header class="top-bar">
+        <a href="index.html" class="club-brand" aria-label="МГГК — Московский городской гольф-клуб">
+          <img src="logo.webp" alt="" class="club-crest" width="173" height="200">
+          <div class="club-titles">
+            <div class="club-name">МГГК</div>
+            <div class="club-sub">EST 1987 MOSCOW</div>
+          </div>
+        </a>
+        <a href="tel:+74952780202" class="icon-btn call-btn" aria-label="Позвонить в клуб: +7 (495) 278-02-02">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+      </header>
+
+      <section class="card-scene" id="accessCard" role="button" tabindex="0" aria-label="Карта доступа. Нажмите, чтобы показать QR-пропуск">
+        <div class="card-tilt" id="cardTilt">
+        <div class="access-card">
+          <div class="card-face card-front">
+            <div class="card-shine"></div>
+
+            <svg class="card-flag" width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12.3631 4.05826L1 0C0.447715 0 0 0.447715 0 1V17C0 17.2761 0.223858 17.5 0.5 17.5C0.776142 17.5 1 17.2761 1 17V10L12.3631 5.94174C13.248 5.62571 13.248 4.37429 12.3631 4.05826Z" fill="#E4AD35"/>
+            </svg>
+            <div class="card-number">№ 0042</div>
+
+            <div class="card-holder">
+              <span>Морозов</span>
+              <span>Александр</span>
+            </div>
+
+            <div class="card-validity">
+              <div class="card-valid-label">Действует до</div>
+              <div class="card-valid-date">31 декабря 2027</div>
+            </div>
+
+            <div class="qr-toggle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3z"/></svg>
+            </div>
+          </div>
+
+          <div class="card-face card-back">
+            <div class="card-back-qr">
+              <svg viewBox="0 0 100 100" fill="#26231F" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M0 0h30v30H0zM4 4v22h22V4zM8 8h14v14H8zM70 0h30v30H70zM74 4v22h22V4zM78 8h14v14H78zM0 70h30v30H0zM4 74v22h22V74zM8 78h14v14H8z" fill-rule="evenodd"/>
+                <path d="M35 0h5v5h-5zM45 0h5v5h-5zM55 5h5v5h-5zM40 10h10v5H40zM55 15h5v10h-5zM35 20h5v5h-5zM45 25h10v5H45zM0 35h5v5H0zM10 40h5v5h-5zM20 35h10v5H20zM5 50h10v5H5zM20 50h5v10h-5zM0 60h5v5H0zM10 65h10v5H10zM35 35h10v5H35zM50 35h5v10h-5zM60 40h10v5H60zM40 50h5v5h-5zM55 50h10v10H55zM70 55h5v5h-5zM85 35h5v10h-5zM95 40h5v5h-5zM75 65h10v5H75zM90 60h10v5H90zM35 65h5v5h-5zM45 70h10v5H45zM35 80h5v10h-5zM45 85h5v5h-5zM55 75h5v5h-5zM55 90h10v5H55zM70 75h5v10h-5zM80 80h10v5H80zM95 75h5v5h-5zM90 90h10v10H90zM75 95h5v5h-5z"/>
+              </svg>
+            </div>
+            <div class="card-back-side">
+              <button type="button" class="card-back-expand" id="expandQrBtn" aria-label="Развернуть QR-код на весь экран">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </button>
+              <div class="card-back-label">Покажите&nbsp;код на&nbsp;входе на&nbsp;территорию клуба</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="visits-slider" aria-label="Записи">
+        <article class="visit-card">
+          <div class="visit-card-date">
+            <div class="visit-card-day">19</div>
+            <div class="visit-card-month">дек</div>
+          </div>
+          <a href="assistant.html" class="visit-card-info">
+            <div class="visit-card-service">Поле для гольфа</div>
+            <div class="visit-card-time">09:00</div>
+          </a>
+          <div class="visit-card-actions">
+            <a href="assistant.html" class="visit-btn visit-btn-move">Перенести</a>
+            <a href="assistant.html" class="visit-btn visit-btn-guest">+ Гость</a>
+          </div>
+        </article>
+        <article class="visit-card">
+          <div class="visit-card-date">
+            <div class="visit-card-day">20</div>
+            <div class="visit-card-month">дек</div>
+          </div>
+          <a href="assistant.html" class="visit-card-info">
+            <div class="visit-card-service">Урок с&nbsp;тренером</div>
+            <div class="visit-card-time">18:30</div>
+          </a>
+          <div class="visit-card-actions">
+            <a href="assistant.html" class="visit-btn visit-btn-move">Перенести</a>
+          </div>
+        </article>
+        <article class="visit-card">
+          <div class="visit-card-date">
+            <div class="visit-card-day">23</div>
+            <div class="visit-card-month">дек</div>
+          </div>
+          <a href="assistant.html" class="visit-card-info">
+            <div class="visit-card-service">Столик в&nbsp;ресторане</div>
+            <div class="visit-card-time">19:30</div>
+          </a>
+          <div class="visit-card-actions">
+            <a href="assistant.html" class="visit-btn visit-btn-move">Перенести</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="services-section" aria-label="Услуги клуба">
+        <div class="services-header">
+          <h2 class="services-title">Услуги</h2>
+        </div>
+        <div class="services-slider">
+          <a href="booking-new.html?service=field" class="service-item">
+            <div class="service-circle">
+              <svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 32L49.3954 26.4406C50.2759 26.1226 50.2759 24.8774 49.3954 24.5594L34 19V32ZM34 32V44"/><ellipse cx="34" cy="44.5" rx="10" ry="5.5"/></svg>
+            </div>
+            <span class="service-label">Забронировать поле</span>
+          </a>
+          <a href="booking-new.html?service=coach" class="service-item">
+            <div class="service-circle">
+              <svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34.5 27L30 22H28.6614C26.947 22 25.2922 22.6292 24.0108 23.7681L17 30L23 36L25 34V50H45V34.5L47 36L53 30L45.9892 23.7681C44.7078 22.6292 43.053 22 41.3386 22H39L34.5 27Z"/></svg>
+            </div>
+            <span class="service-label">Записаться к&nbsp;тренеру</span>
+          </a>
+          <a href="booking-new.html?service=range" class="service-item">
+            <div class="service-circle">
+              <svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="36" r="15"/><circle cx="35" cy="36" r="9"/><circle cx="35" cy="36" r="2"/></svg>
+            </div>
+            <span class="service-label">Тренировка ударов</span>
+          </a>
+          <a href="booking-new.html?service=simulator" class="service-item">
+            <div class="service-circle">
+              <svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 25H24C22.3431 25 21 26.3431 21 28V42C21 43.6569 22.3431 45 24 45H46C47.6569 45 49 43.6569 49 42V28C49 26.3431 47.6569 25 46 25H43"/><path d="M30.0043 49.0364H35.0043M35.0043 49.0364H40.0043M35.0043 49.0364L34.9998 45"/><path d="M39 16V36M39 36V37C39 38.1046 38.1046 39 37 39H30.3304C29.1689 39 28.3359 37.8804 28.6696 36.7679L29.0724 35.4253C29.3262 34.5793 30.1048 34 30.9881 34H32.9722C34.9465 34 36.8766 34.5844 38.5192 35.6795L39 36Z"/></svg>
+            </div>
+            <span class="service-label">Симулятор гольфа</span>
+          </a>
+          <a href="booking-new.html?service=restaurant" class="service-item">
+            <div class="service-circle">
+              <svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 43H53"/><path d="M20 39H50V38C50 29.7157 43.2843 23 35 23C26.7157 23 20 29.7157 20 38V39Z"/><path d="M35 20V23"/></svg>
+            </div>
+            <span class="service-label">Столик в&nbsp;ресторане</span>
+          </a>
+          <a href="booking-new.html?service=tournament" class="service-item">
+            <div class="service-circle">
+              <svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 21H43V31.4575C43 34.9054 41.2238 38.1101 38.3 39.9375L35 42L31.7 39.9375C28.7762 38.1101 27 34.9054 27 31.4575V21Z"/><path d="M35 42V46M35 46H32C31.4477 46 31 46.4477 31 47V52M35 46H38C38.5523 46 39 46.4477 39 47V52M31 52H39M31 52H29M39 52H41"/><path d="M26.9999 24H21.9999L22 29.9163C22 32.1236 23.2119 34.1526 25.1554 35.199L28.5 37"/><path d="M43 24H48L47.9999 29.7919C47.9999 32.0645 46.7159 34.142 44.6833 35.1583L42 36.5"/></svg>
+            </div>
+            <span class="service-label">Турниры</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="motion-row">
+        <button class="motion-btn" id="motionBtn" hidden>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+          Включить 3D-эффект
+        </button>
+      </div>
+
+      <div class="concierge-wrap">
+        <div class="concierge-bowtie-shadow" aria-hidden="true">
+          <div class="concierge-bowtie-shadow-shape"></div>
+        </div>
+        <img src="concierge-bowtie.webp" alt="" class="concierge-bowtie" width="133" height="68">
+        <section class="concierge-slider" id="conciergeSlider" aria-label="Записки консьержа"></section>
+      </div>
+
+      <section class="promo-section" aria-label="Предложения клуба">
+        <div class="promo-header">
+          <h2 class="promo-title">Предложения</h2>
+        </div>
+        <div class="promo-list" id="promoList">
+          <a href="booking-new.html?service=restaurant" class="promo-card">
+            <div class="promo-tag">Ресторан −10 %</div>
+            <div class="promo-name">Ужин от шефа по&nbsp;будням</div>
+            <span class="promo-chip">Забронировать столик</span>
+          </a>
+          <a href="booking-new.html?service=coach" class="promo-card">
+            <div class="promo-tag">Академия · Набор</div>
+            <div class="promo-name">I Love Play Golf для начинающих</div>
+            <span class="promo-chip">Записаться на занятие</span>
+          </a>
+          <a href="booking-new.html?service=tournament" class="promo-card">
+            <div class="promo-tag">Турниры · Симулятор</div>
+            <div class="promo-name">Winter Is Coming Cup</div>
+            <span class="promo-chip">Участвовать</span>
+          </a>
+          <a href="booking-new.html?service=coach" class="promo-card">
+            <div class="promo-tag">Капитан клуба · Тур</div>
+            <div class="promo-name">Экскурсия и первые удары с тренером</div>
+            <span class="promo-chip">Записаться на тур</span>
+          </a>
+          <a href="booking-new.html?service=tournament" class="promo-card">
+            <div class="promo-tag">Традиции клуба · Поле</div>
+            <div class="promo-name">Осенний турнир «Чайник Трофи»</div>
+            <span class="promo-chip">Узнать о турнире</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-item active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 19.5H5.5C4.94772 19.5 4.5 19.0523 4.5 18.5V11.9346C4.5 11.6574 4.61505 11.3926 4.81768 11.2035L11.3177 5.13683C11.7019 4.77824 12.2981 4.77824 12.6823 5.13683L19.1823 11.2035C19.385 11.3926 19.5 11.6574 19.5 11.9346V18.5C19.5 19.0523 19.0523 19.5 18.5 19.5H14.5V14.5H9.5V19.5Z"/></svg>
+        <span class="nav-label">Главная</span>
+      </a>
+      <a href="bookings.html" class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5C18.1046 5 19 5.89543 19 7V17C19 18.1046 18.1046 19 17 19H7C5.89543 19 5 18.1046 5 17V7C5 5.89543 5.89543 5 7 5H17ZM9 12C8.44772 12 8 12.4477 8 13C8 13.5523 8.44772 14 9 14H13C13.5523 14 14 13.5523 14 13C14 12.4477 13.5523 12 13 12H9ZM9 8C8.44772 8 8 8.44772 8 9C8 9.55228 8.44772 10 9 10H15C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8H9Z"/></svg>
+        <span class="nav-label">Записи</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.81449 16.3443C1.7285 14.2884 1.7285 9.71154 2.81449 7.65573C3.0577 7.19534 3.57753 6.99033 4.09596 7.03876C5.49574 7.16951 7.39652 7.66653 9.24028 9.05268C9.43438 9.19861 9.48805 9.4681 9.40127 9.6949C9.23285 10.1351 9 10.9361 9 12C9 13.0639 9.23285 13.8649 9.40127 14.3051C9.48805 14.5319 9.43438 14.8014 9.24028 14.9473C7.39651 16.3335 5.49573 16.8305 4.09596 16.9612C3.57753 17.0097 3.05769 16.8047 2.81449 16.3443Z"/><path d="M21.1855 16.3443C22.2715 14.2884 22.2715 9.71154 21.1855 7.65573C20.9423 7.19534 20.4225 6.99033 19.904 7.03876C18.5043 7.16951 16.6035 7.66653 14.7597 9.05268C14.5656 9.19861 14.512 9.4681 14.5987 9.6949C14.7672 10.1351 15 10.9361 15 12C15 13.0639 14.7672 13.8649 14.5987 14.3051C14.512 14.5319 14.5656 14.8014 14.7597 14.9473C16.6035 16.3335 18.5043 16.8305 19.904 16.9612C20.4225 17.0097 20.9423 16.8047 21.1855 16.3443Z"/><path d="M10.3607 9.8356C10.4411 9.35341 10.8583 9 11.3471 9H12.6529C13.1417 9 13.5589 9.35341 13.6393 9.8356L13.863 11.178C13.9537 11.7222 13.9537 12.2778 13.863 12.822L13.6393 14.1644C13.5589 14.6466 13.1417 15 12.6529 15H11.3471C10.8583 15 10.4411 14.6466 10.3607 14.1644L10.137 12.822C10.0463 12.2778 10.0463 11.7222 10.137 11.178L10.3607 9.8356Z"/></svg>
+        <span class="nav-label">Консьерж</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M12 15C9.76211 15 7.12357 15.4006 5.87761 17.6365C5.61987 18.099 5.8861 18.6456 6.39622 18.7874C7.45885 19.0829 9.41658 19.5 12 19.5C14.5834 19.5 16.5411 19.0829 17.6038 18.7874C18.1139 18.6456 18.3801 18.099 18.1224 17.6365C16.8764 15.4006 14.2379 15 12 15Z"/></svg>
+        <span class="nav-label">Профиль</span>
+      </a>
+    </nav>
+  </main>
+
+  <div class="qr-fullscreen" id="qrFullscreen" hidden role="dialog" aria-modal="true" aria-label="QR-код пропуска на территорию клуба">
+    <div class="qr-fullscreen-inner">
+      <div class="qr-fullscreen-code">
+        <svg viewBox="0 0 100 100" fill="#26231F" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR-код пропуска">
+          <path d="M0 0h30v30H0zM4 4v22h22V4zM8 8h14v14H8zM70 0h30v30H70zM74 4v22h22V4zM78 8h14v14H78zM0 70h30v30H0zM4 74v22h22V74zM8 78h14v14H8z" fill-rule="evenodd"/>
+          <path d="M35 0h5v5h-5zM45 0h5v5h-5zM55 5h5v5h-5zM40 10h10v5H40zM55 15h5v10h-5zM35 20h5v5h-5zM45 25h10v5H45zM0 35h5v5H0zM10 40h5v5h-5zM20 35h10v5H20zM5 50h10v5H5zM20 50h5v10h-5zM0 60h5v5H0zM10 65h10v5H10zM35 35h10v5H35zM50 35h5v10h-5zM60 40h10v5H60zM40 50h5v5h-5zM55 50h10v10H55zM70 55h5v5h-5zM85 35h5v10h-5zM95 40h5v5h-5zM75 65h10v5H75zM90 60h10v5H90zM35 65h5v5h-5zM45 70h10v5H45zM35 80h5v10h-5zM45 85h5v5h-5zM55 75h5v5h-5zM55 90h10v5H55zM70 75h5v10h-5zM80 80h10v5H80zM95 75h5v5h-5zM90 90h10v10H90zM75 95h5v5h-5z"/>
+        </svg>
+      </div>
+      <p class="qr-fullscreen-text">Покажите&nbsp;код на&nbsp;входе на&nbsp;территорию клуба</p>
+    </div>
+    <button type="button" class="qr-close-btn" id="closeQrBtn" aria-label="Закрыть QR-код">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span>Закрыть</span>
+    </button>
+  </div>
+
+  <script src="liquid-glass.js"></script>
+  <script>
+    (function bootApp() {
+      const preloader = document.getElementById('preloader');
+      const pctEl = document.getElementById('preloaderPct');
+      const overlay = document.getElementById('introOverlay');
+      const video = document.getElementById('introVideo');
+      const bgVideo = document.getElementById('introVideoBg');
+      const skipBtn = document.getElementById('introSkipBtn');
+      if (!overlay || !video) return;
+      if (document.documentElement.classList.contains('skip-intro')) {
+        preloader.remove();
+        overlay.remove();
+        return;
+      }
+
+      let targetProgress = 0;
+      let shownProgress = 0;
+      let bootDone = false;
+      let finished = false;
+      let safetyTimer = null;
+      let rafId = 0;
+      let videoFraction = 0;
+      let imageFraction = 0;
+      let fontFraction = 0;
+
+      const WEIGHTS = { video: 0.5, images: 0.3, fonts: 0.2 };
+
+      function recalcTarget() {
+        targetProgress = Math.min(100, Math.round(
+          (videoFraction * WEIGHTS.video + imageFraction * WEIGHTS.images + fontFraction * WEIGHTS.fonts) * 100
+        ));
+      }
+
+      function renderProgress() {
+        if (bootDone) return;
+        shownProgress += (targetProgress - shownProgress) * 0.16;
+        if (targetProgress >= 100 && shownProgress > 99.2) shownProgress = 100;
+        pctEl.textContent = `${Math.round(shownProgress)}%`;
+        if (shownProgress >= 100) {
+          bootDone = true;
+          startIntro();
+          return;
+        }
+        requestAnimationFrame(renderProgress);
+      }
+      requestAnimationFrame(renderProgress);
+
+      function trackImages() {
+        const sources = ['logo.webp', 'card-topo.webp', 'concierge-bowtie.webp', 'background.svg', 'desktop-qr.png'];
+        let done = 0;
+        const bump = () => {
+          done += 1;
+          imageFraction = done / sources.length;
+          recalcTarget();
+        };
+        sources.forEach((src) => {
+          const img = new Image();
+          img.onload = bump;
+          img.onerror = bump;
+          img.src = src;
+        });
+      }
+
+      function trackFonts() {
+        if (!document.fonts || !document.fonts.ready) {
+          fontFraction = 1;
+          recalcTarget();
+          return;
+        }
+        Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 3500))
+        ]).then(() => {
+          fontFraction = 1;
+          recalcTarget();
+        });
+      }
+
+      function waitCanPlay(media) {
+        if (media.readyState >= 2) return Promise.resolve();
+        return new Promise((resolve) => {
+          const done = () => {
+            media.removeEventListener('loadeddata', done);
+            media.removeEventListener('canplay', done);
+            media.removeEventListener('error', done);
+            resolve();
+          };
+          media.addEventListener('loadeddata', done);
+          media.addEventListener('canplay', done);
+          media.addEventListener('error', done);
+          setTimeout(done, 4000);
+        });
+      }
+
+      async function loadVideoOnce() {
+        try {
+          const res = await fetch('intro.mp4');
+          if (!res.ok) throw new Error('fetch failed');
+          const total = Number(res.headers.get('content-length')) || 326975;
+          if (!res.body || !res.body.getReader) {
+            const blob = await res.blob();
+            videoFraction = 1;
+            recalcTarget();
+            const url = URL.createObjectURL(blob);
+            video.src = url;
+            if (bgVideo) bgVideo.src = url;
+          } else {
+            const reader = res.body.getReader();
+            const chunks = [];
+            let received = 0;
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              chunks.push(value);
+              received += value.byteLength;
+              videoFraction = Math.min(0.98, received / total);
+              recalcTarget();
+            }
+            videoFraction = 1;
+            recalcTarget();
+            const url = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+            video.src = url;
+            if (bgVideo) bgVideo.src = url;
+          }
+        } catch (err) {
+          video.src = 'intro.mp4';
+          if (bgVideo) bgVideo.src = 'intro.mp4';
+          videoFraction = 0.7;
+          recalcTarget();
+        }
+        await Promise.all([waitCanPlay(video), bgVideo ? waitCanPlay(bgVideo) : Promise.resolve()]);
+        videoFraction = 1;
+        recalcTarget();
+      }
+
+      trackImages();
+      trackFonts();
+      loadVideoOnce();
+
+      let introFinished = false;
+      let introRaf = 0;
+
+      function checkTimings() {
+        if (introFinished) return;
+        if (bgVideo && !bgVideo.paused && Math.abs(bgVideo.currentTime - video.currentTime) > 0.05) {
+          bgVideo.currentTime = video.currentTime;
+        }
+        if (video.duration && video.duration - video.currentTime <= 2.0 && skipBtn) {
+          skipBtn.classList.add('is-hidden');
+        }
+        if (video.duration && video.duration - video.currentTime <= 1.0) {
+          fadeOutIntro();
+        }
+        introRaf = requestAnimationFrame(checkTimings);
+      }
+
+      function removeIntro() {
+        if (introFinished) return;
+        introFinished = true;
+        clearTimeout(safetyTimer);
+        cancelAnimationFrame(introRaf);
+        overlay.hidden = true;
+        overlay.remove();
+      }
+
+      function fadeOutIntro(fast) {
+        if (introFinished || overlay.classList.contains('is-fading')) return;
+        if (fast) overlay.classList.add('is-skipped');
+        overlay.classList.add('is-fading');
+        setTimeout(removeIntro, fast ? 280 : 1050);
+      }
+
+      function playIntroVideos() {
+        video.currentTime = 0;
+        if (bgVideo) bgVideo.currentTime = 0;
+        if (skipBtn && window.LiquidGlass) {
+          LiquidGlass.createLiquidGlass(skipBtn, {
+            radius: 22, rim: 1.15, blur: 24, saturate: 1.35, reflect: true, promote: '.intro-overlay'
+          });
+        }
+        introRaf = requestAnimationFrame(checkTimings);
+
+        const playPromise = video.play();
+        if (bgVideo) bgVideo.play().catch(() => {});
+        if (playPromise) {
+          playPromise.catch(() => {
+            safetyTimer = setTimeout(removeIntro, 400);
+          });
+        }
+        safetyTimer = setTimeout(fadeOutIntro, 7000);
+      }
+
+      function startIntro() {
+        const isDesktop = window.matchMedia('(min-width: 600px)').matches;
+        const appScreen = document.querySelector('.app-screen');
+        if (isDesktop && appScreen && preloader.animate) {
+          const rect = appScreen.getBoundingClientRect();
+          const inner = preloader.querySelector('.preloader-inner');
+          if (inner) inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+
+          const collapse = preloader.animate([
+            { top: '0px', left: '0px', width: '100vw', height: '100dvh', borderRadius: '0px' },
+            { top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: '28px' }
+          ], { duration: 550, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+
+          collapse.onfinish = () => {
+            playIntroVideos();
+            preloader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' })
+              .onfinish = () => preloader.remove();
+          };
+          return;
+        }
+
+        preloader.classList.add('is-hidden');
+        setTimeout(() => preloader.remove(), 500);
+        playIntroVideos();
+      }
+
+      video.addEventListener('ended', () => fadeOutIntro(false));
+      video.addEventListener('error', removeIntro);
+      if (skipBtn) {
+        skipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          fadeOutIntro(true);
+        });
+      }
+
+      setTimeout(() => {
+        if (!bootDone) {
+          videoFraction = 1;
+          imageFraction = 1;
+          fontFraction = 1;
+          targetProgress = 100;
+        }
+      }, 8000);
+    })();
+
+    if (window.LiquidGlass) {
+      LiquidGlass.createLiquidGlass(document.querySelector('.bottom-nav'), {
+        radius: 32,
+        rim: 1.15,
+        blur: 24,
+        saturate: 1.35,
+        reflect: true,
+        promote: '.screen-scroll'
+      });
+    }
+
+    const card = document.getElementById('accessCard');
+    const cardInner = card.querySelector('.access-card');
+    const tiltEl = document.getElementById('cardTilt');
+    const motionBtn = document.getElementById('motionBtn');
+    const cardFaces = card.querySelectorAll('.card-face');
+    let flipAnimating = false;
+
+    function flipCard() {
+      if (flipAnimating) return;
+      flipAnimating = true;
+      const firstHalf = cardInner.animate(
+        [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }],
+        { duration: 260, easing: 'cubic-bezier(0.4, 0, 1, 1)' }
+      );
+      firstHalf.onfinish = () => {
+        card.classList.toggle('is-flipped');
+        const secondHalf = cardInner.animate(
+          [{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }],
+          { duration: 260, easing: 'cubic-bezier(0, 0, 0.2, 1)' }
+        );
+        secondHalf.onfinish = () => {
+          flipAnimating = false;
+        };
+      };
+    }
+
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('#expandQrBtn')) return;
+      flipCard();
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    const qrFullscreen = document.getElementById('qrFullscreen');
+    const expandQrBtn = document.getElementById('expandQrBtn');
+    const closeQrBtn = document.getElementById('closeQrBtn');
+    let qrGlassReady = false;
+
+    expandQrBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      qrFullscreen.hidden = false;
+      if (window.LiquidGlass && !qrGlassReady) {
+        LiquidGlass.createLiquidGlass(closeQrBtn, {
+          radius: 28, rim: 1.15, blur: 24, saturate: 1.35, reflect: true
+        });
+        qrGlassReady = true;
+      }
+    });
+
+    function closeQrFullscreen() {
+      qrFullscreen.hidden = true;
+      expandQrBtn.focus();
+    }
+
+    closeQrBtn.addEventListener('click', closeQrFullscreen);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !qrFullscreen.hidden) closeQrFullscreen();
+    });
+
+    const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let baseBeta = null;
+    let baseGamma = null;
+    let gyroActive = false;
+
+    function renderTilt() {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      tiltEl.style.transform = `rotateX(${currentX.toFixed(2)}deg) rotateY(${currentY.toFixed(2)}deg)`;
+
+      const mx = clamp(50 + currentY * 2.4, 5, 95);
+      const my = clamp(45 - currentX * 2.4, 5, 95);
+      const sx = clamp(50 + currentY * 3.2, 0, 100);
+      const sy = clamp(50 - currentX * 3.2, 0, 100);
+      cardFaces.forEach((el) => {
+        el.style.setProperty('--mx', `${mx}%`);
+        el.style.setProperty('--my', `${my}%`);
+        el.style.setProperty('--sx', `${sx}%`);
+        el.style.setProperty('--sy', `${sy}%`);
+      });
+      requestAnimationFrame(renderTilt);
+    }
+    function onOrientation(e) {
+      if (e.beta === null || e.gamma === null) return;
+      if (baseBeta === null) {
+        baseBeta = e.beta;
+        baseGamma = e.gamma;
+      }
+      const deltaBeta = clamp(e.beta - baseBeta, -25, 25);
+      const deltaGamma = clamp(e.gamma - baseGamma, -25, 25);
+      targetX = clamp(-deltaBeta * 0.55, -13, 13);
+      targetY = clamp(deltaGamma * 0.55, -13, 13);
+    }
+
+    function startGyro() {
+      if (gyroActive) return;
+      gyroActive = true;
+      baseBeta = null;
+      baseGamma = null;
+      window.addEventListener('deviceorientation', onOrientation, true);
+    }
+
+    const ENABLE_CARD_3D = false;
+
+    if (ENABLE_CARD_3D) {
+      card.classList.add('has-3d');
+      requestAnimationFrame(renderTilt);
+
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        motionBtn.hidden = false;
+        motionBtn.addEventListener('click', async () => {
+          try {
+            const state = await DeviceOrientationEvent.requestPermission();
+            if (state === 'granted') {
+              startGyro();
+              motionBtn.classList.add('is-on');
+              motionBtn.textContent = '3D-эффект включён';
+              setTimeout(() => { motionBtn.hidden = true; }, 1800);
+            } else {
+              motionBtn.textContent = 'Доступ к датчикам закрыт';
+            }
+          } catch (err) {
+            motionBtn.textContent = 'Нужна защищённая HTTPS-ссылка';
+          }
+        });
+      } else {
+        startGyro();
+      }
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          targetX = clamp(-py * 18, -12, 12);
+          targetY = clamp(px * 18, -12, 12);
+        });
+        card.addEventListener('mouseleave', () => {
+          if (!gyroActive || baseBeta === null) {
+            targetX = 0;
+            targetY = 0;
+          }
+        });
+      }
+    }
+
+    const conciergeNotes = [
+      {
+        text: 'На&nbsp;субботу к&nbsp;09:00 обещают дождь. Перенести игру или подготовить симулятор?',
+        actions: [
+          { label: 'Перенести', href: 'booking-new.html?reschedule=1&service=field' },
+          { label: 'Симулятор', href: 'booking-new.html?service=simulator' }
+        ]
+      },
+      {
+        text: 'В&nbsp;четверг вы заканчиваете игру поздно. Не желаете столик на&nbsp;ужин после игры?',
+        actions: [
+          { label: 'Забронировать столик', href: 'booking-new.html?service=restaurant' }
+        ]
+      },
+      {
+        text: 'Обычно вы играете по&nbsp;субботам утром. Закрепить поле на&nbsp;9 января в&nbsp;09:00?',
+        actions: [
+          { label: 'Закрепить поле', href: 'booking-new.html?service=field' }
+        ]
+      }
+    ];
+    const cSlider = document.getElementById('conciergeSlider');
+    if (cSlider) {
+      const copies = 3;
+      const step = 260;
+      const copyWidth = conciergeNotes.length * step;
+      const html = Array.from({ length: copies }, () => conciergeNotes.map((note) => `
+        <article class="concierge-card">
+          <p class="concierge-text">${note.text}</p>
+          <div class="concierge-actions">
+            ${note.actions.map((action) => `<a href="${action.href}" class="concierge-chip">${action.label}</a>`).join('')}
+          </div>
+        </article>
+      `).join('')).join('');
+      cSlider.innerHTML = html;
+      cSlider.scrollLeft = copyWidth;
+
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      let cTicking = false;
+
+      cSlider.addEventListener('scroll', () => {
+        if (cTicking) return;
+        cTicking = true;
+        requestAnimationFrame(() => {
+          const x = cSlider.scrollLeft;
+          if (x < copyWidth || x >= copyWidth * 2) {
+            const wrapped = ((x - copyWidth) % copyWidth + copyWidth) % copyWidth + copyWidth;
+            const delta = wrapped - x;
+            cSlider.scrollLeft = wrapped;
+            startScroll += delta;
+          }
+          cTicking = false;
+        });
+      }, { passive: true });
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let moved = false;
+        cSlider.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          e.preventDefault();
+          dragging = true;
+          moved = false;
+          startX = e.clientX;
+          startScroll = cSlider.scrollLeft;
+          cSlider.setPointerCapture(e.pointerId);
+          cSlider.style.scrollSnapType = 'none';
+        });
+        cSlider.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          if (Math.abs(e.clientX - startX) > 4) moved = true;
+          cSlider.scrollLeft = startScroll - (e.clientX - startX);
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          const target = Math.round(cSlider.scrollLeft / step) * step;
+          cSlider.scrollTo({ left: target, behavior: 'smooth' });
+          setTimeout(() => { cSlider.style.scrollSnapType = ''; }, 320);
+        };
+        cSlider.addEventListener('pointerup', endDrag);
+        cSlider.addEventListener('pointercancel', endDrag);
+        cSlider.addEventListener('lostpointercapture', endDrag);
+        cSlider.addEventListener('click', (e) => {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+      }
+    }
+
+    const promoList = document.getElementById('promoList');
+    if (promoList) {
+      promoList.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          promoList.scrollLeft += e.deltaY * 2.4;
+        }
+      }, { passive: false });
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let pDragging = false;
+        let pMoved = false;
+        let pStartX = 0;
+        let pStartScroll = 0;
+        promoList.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          e.preventDefault();
+          pDragging = true;
+          pMoved = false;
+          pStartX = e.clientX;
+          pStartScroll = promoList.scrollLeft;
+          promoList.setPointerCapture(e.pointerId);
+          promoList.style.scrollSnapType = 'none';
+        });
+        promoList.addEventListener('pointermove', (e) => {
+          if (!pDragging) return;
+          if (Math.abs(e.clientX - pStartX) > 4) pMoved = true;
+          promoList.scrollLeft = pStartScroll - (e.clientX - pStartX) * 1.6;
+        });
+        const pEnd = () => {
+          if (!pDragging) return;
+          pDragging = false;
+          setTimeout(() => { promoList.style.scrollSnapType = ''; }, 60);
+        };
+        promoList.addEventListener('pointerup', pEnd);
+        promoList.addEventListener('pointercancel', pEnd);
+        promoList.addEventListener('lostpointercapture', pEnd);
+        promoList.addEventListener('click', (e) => {
+          if (pMoved) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+      }
+    }
+
+    const notesMedia = window.matchMedia('(min-width: 1100px)');
+    const appScreen = document.querySelector('.app-screen');
+    const screenScroll = document.querySelector('.screen-scroll');
+    let notesCleanup = null;
+
+    function initScreenNotes() {
+      if (notesCleanup || !notesMedia.matches || !appScreen || !screenScroll) return;
+
+      const NOTES = [
+        {
+          selector: '.top-bar',
+          title: 'Шапка',
+          text: 'Герб задаёт статус клуба, а&nbsp;кнопка звонка даёт прямой контакт с&nbsp;ресепшеном в&nbsp;одно касание.'
+        },
+        {
+          selector: '#accessCard',
+          title: 'Персональная карта',
+          text: 'Статус, срок действия и&nbsp;QR-пропуск заменяют пластик. Оборот раскрывается на&nbsp;весь экран для сканирования.'
+        },
+        {
+          selector: '.visits-slider',
+          title: 'Ближайшие записи',
+          lineOffset: 14,
+          text: 'Дата, время и&nbsp;действия «Перенести» и&nbsp;«Добавить гостя» доступны сразу, без перехода в&nbsp;глубину раздела. Одновременно важные напоминания и&nbsp;удобный функционал.'
+        },
+        {
+          selector: '.services-section',
+          title: 'Услуги клуба',
+          lineOffset: 122,
+          text: 'Видны на&nbsp;первом экране. Просто и&nbsp;понятно презентуют полный список услуг.'
+        },
+        {
+          selector: '.concierge-wrap',
+          title: 'Записки консьержа',
+          text: 'Сервис на&nbsp;основе ИИ. Помогает, подсказывает пользователю и&nbsp;предлагает своевременные дополнительные услуги на&nbsp;основе его действий и&nbsp;расписания.'
+        },
+        {
+          selector: '.promo-section',
+          title: 'Предложения клуба',
+          text: 'Спецпредложения ресторана, академии и&nbsp;турниров поддерживают вовлечённость и&nbsp;дополнительные визиты.'
+        }
+      ];
+
+      const stage = document.createElement('div');
+      stage.className = 'notes-stage';
+      appScreen.parentNode.insertBefore(stage, appScreen);
+      stage.appendChild(appScreen);
+
+      const aside = document.createElement('aside');
+      aside.className = 'screen-notes';
+      aside.setAttribute('aria-hidden', 'true');
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'screen-notes-lines');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const items = NOTES.map((cfg) => {
+        const target = screenScroll.querySelector(cfg.selector);
+        if (!target) return null;
+        const note = document.createElement('div');
+        note.className = 'screen-note';
+        note.innerHTML = `<div class="screen-note-title">${cfg.title}</div><div class="screen-note-text">${cfg.text}</div>`;
+        aside.appendChild(note);
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        svg.appendChild(line);
+        return { target, note, line, lineOffset: cfg.lineOffset };
+      }).filter(Boolean);
+
+      stage.appendChild(aside);
+      stage.appendChild(svg);
+
+      const qrBlock = document.createElement('div');
+      qrBlock.className = 'screen-qr';
+      qrBlock.setAttribute('aria-hidden', 'true');
+      qrBlock.innerHTML = `
+        <div class="screen-qr-card"><img src="desktop-qr.png" alt=""></div>
+        <p class="screen-qr-caption">Попробуйте насколько это удобно с&nbsp;мобильного телефона</p>
+      `;
+      stage.appendChild(qrBlock);
+
+      let rafId = 0;
+      let destroyed = false;
+
+      function update() {
+        rafId = 0;
+        if (destroyed) return;
+        const stageRect = stage.getBoundingClientRect();
+        const screenRect = appScreen.getBoundingClientRect();
+        const phoneLeft = screenRect.left - stageRect.left - 7;
+        const noteRight = phoneLeft - 130;
+        const viewTop = 28;
+        const viewBottom = screenRect.height - 92;
+
+        items.forEach(({ target, note, line, lineOffset }) => {
+          const r = target.getBoundingClientRect();
+          const centerY = r.top - screenRect.top + (lineOffset ?? Math.min(r.height / 2, 110));
+          const visible = centerY >= viewTop && centerY <= viewBottom;
+
+          note.style.top = `${screenRect.top - stageRect.top + centerY}px`;
+          note.classList.toggle('is-visible', visible);
+
+          const x1 = noteRight + 40;
+          const x2 = phoneLeft - 40;
+          line.setAttribute('x1', x1);
+          line.setAttribute('x2', x2);
+          line.setAttribute('y1', centerY);
+          line.setAttribute('y2', centerY);
+          line.style.opacity = visible ? '1' : '0';
+        });
+      }
+
+      function scheduleUpdate() {
+        if (!rafId && !destroyed) rafId = requestAnimationFrame(update);
+      }
+
+      function onWindowWheel(e) {
+        if (e.ctrlKey || e.target.closest('.promo-list, .services-slider, .concierge-slider')) return;
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        e.preventDefault();
+        screenScroll.scrollTop += e.deltaY;
+      }
+
+      const resizeObserver = new ResizeObserver(scheduleUpdate);
+      resizeObserver.observe(appScreen);
+      resizeObserver.observe(stage);
+      screenScroll.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('wheel', onWindowWheel, { passive: false });
+      update();
+
+      notesCleanup = () => {
+        destroyed = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        resizeObserver.disconnect();
+        screenScroll.removeEventListener('scroll', scheduleUpdate);
+        window.removeEventListener('resize', scheduleUpdate);
+        window.removeEventListener('wheel', onWindowWheel);
+        stage.parentNode.insertBefore(appScreen, stage);
+        stage.remove();
+        notesCleanup = null;
+      };
+    }
+
+    if (notesMedia.matches) initScreenNotes();
+    notesMedia.addEventListener('change', (e) => {
+      if (e.matches) initScreenNotes();
+      else if (notesCleanup) notesCleanup();
+    });
+  </script>
+</body>
+</html>

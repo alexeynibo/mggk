@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>МГГК — Новая запись</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="liquid-glass.css">
+</head>
+<body>
+  <main class="app-screen">
+    <div class="screen-scroll subpage-scroll booking-form-scroll" id="bookingScroll">
+      <header class="subpage-header-flat">
+        <h1 class="subpage-title" style="margin-bottom: 0;" id="pageTitle">Новая запись</h1>
+        <a href="tel:+74952780202" class="icon-btn call-btn" aria-label="Позвонить в клуб">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+      </header>
+
+      <div id="bookingForm">
+        <section class="step-block">
+          <div class="step-label"><span class="step-num">1</span> Услуга</div>
+          <div class="service-grid" id="serviceGrid"></div>
+        </section>
+
+        <section class="step-block">
+          <div class="step-label"><span class="step-num">2</span> Дата и время</div>
+          <div class="calendar-strip" id="dateStrip"></div>
+          <div class="slot-grid" id="slotGrid"></div>
+          <div class="hint-card" id="dayHint" hidden>
+            <span class="hint-dot"></span>
+            <span id="dayHintText"></span>
+          </div>
+        </section>
+
+        <section class="step-block" id="detailsBlock">
+          <div class="step-label"><span class="step-num">3</span> Детали визита</div>
+
+          <div id="coachOptions" hidden>
+            <button type="button" class="option-card selected" data-coach="Алексей Смирнов">
+              <div>
+                <div class="option-title">Алексей Смирнов</div>
+                <div class="option-sub">Тренер ПGA · стаж 14 лет · рейндж</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+            <button type="button" class="option-card" data-coach="Мария Ветрова">
+              <div>
+                <div class="option-title">Мария Ветрова</div>
+                <div class="option-sub">Тренер по короткой игре · симулятор и поле</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+          </div>
+
+          <div id="hallOptions" hidden>
+            <button type="button" class="option-card selected" data-hall="Зал «Ротонда»">
+              <div>
+                <div class="option-title">Зал «Ротонда»</div>
+                <div class="option-sub">Английский стиль, камин · скидка члена −10&nbsp;%</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+            <button type="button" class="option-card" data-hall="Зал «Гурме»">
+              <div>
+                <div class="option-title">Зал «Гурме»</div>
+                <div class="option-sub">Вид на озеро · скидка члена −10&nbsp;%</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+          </div>
+
+          <div class="sub-card booking-option-row" id="guestsCard">
+            <div>
+              <div class="option-title" id="guestsTitle">Игроки</div>
+              <div class="option-sub" id="guestsSub">Вы + гости по приглашению</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="guestMinus" aria-label="Уменьшить">−</button>
+              <span class="stepper-val" id="guestCount">1</span>
+              <button type="button" class="stepper-btn" id="guestPlus" aria-label="Увеличить">+</button>
+            </div>
+          </div>
+
+          <div id="extrasBlock">
+            <button type="button" class="option-card" id="extraClubs">
+              <div>
+                <div class="option-title">Набор клюшек в аренду</div>
+                <div class="option-sub">1 500&nbsp;₽ в день</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+            <button type="button" class="option-card" id="extraCart">
+              <div>
+                <div class="option-title">Тележка для клюшек</div>
+                <div class="option-sub">500&nbsp;₽ в день</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="step-block">
+          <div class="step-label"><span class="step-num">4</span> Подтверждение и оплата</div>
+          <div class="sub-card" style="margin-bottom: 12px;">
+            <div class="summary-row"><span>Услуга</span><strong id="sumService">—</strong></div>
+            <div class="summary-row"><span>Дата и время</span><strong id="sumDate">—</strong></div>
+            <div class="summary-row"><span>Участники</span><strong id="sumGuests">—</strong></div>
+            <div class="summary-row" id="sumDiscountRow" hidden><span>Скидка</span><strong id="sumDiscount">—</strong></div>
+            <div class="summary-total">
+              <span>К оплате</span>
+              <span class="summary-total-val" id="sumTotal">0&nbsp;₽</span>
+            </div>
+          </div>
+
+          <div id="paymentBlock">
+            <button type="button" class="option-card selected" data-pay="Сбер ·· 4821">
+              <div>
+                <div class="option-title">Картой Сбер ·· 4821</div>
+                <div class="option-sub">Онлайн-оплата и электронный чек</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+            <button type="button" class="option-card" data-pay="Оплата на месте">
+              <div>
+                <div class="option-title">Оплата на месте</div>
+                <div class="option-sub">На ресепшене или в ресторане после визита</div>
+              </div>
+              <span class="option-radio"></span>
+            </button>
+          </div>
+
+          <div class="list-row" style="padding: 6px 2px 0; border-bottom: none;">
+            <div class="list-row-title">Добавить в календарь и напомнить за 24 часа</div>
+            <button type="button" class="toggle on" id="calendarToggle" aria-pressed="true" aria-label="Добавить в календарь"></button>
+          </div>
+        </section>
+      </div>
+
+      <div id="bookingSuccess" hidden>
+        <div class="success-wrap">
+          <div class="success-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg>
+          </div>
+          <div class="sub-label">Запись подтверждена</div>
+          <h2 class="sub-title" style="font-size: 21px; margin-bottom: 8px;" id="successTitle">Вы записаны</h2>
+          <p class="sub-text" style="margin-bottom: 18px;" id="successText"></p>
+        </div>
+        <div class="sub-card-dark">
+          <div class="sub-label">Детали визита</div>
+          <div class="sub-title" id="successService">—</div>
+          <div class="sub-text" style="margin-top: 6px;" id="successMeta">—</div>
+          <div class="chip-row">
+            <span class="badge badge-ok" id="successPay">Оплачено</span>
+            <span class="action-chip action-chip-dark">В календарь</span>
+          </div>
+        </div>
+        <a href="bookings.html" class="primary-cta" style="margin-bottom: 12px;">Перейти в записи</a>
+        <a href="index.html" class="action-chip" style="margin: 0 auto; width: max-content; display: flex;">На главную</a>
+      </div>
+    </div>
+
+    <div class="booking-bottom-bar" id="bookingBar">
+      <a href="bookings.html" class="glass-back-btn" id="glassBackBtn" aria-label="Назад к записям">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </a>
+      <button type="button" class="primary-cta" id="confirmBtn" style="flex: 1;">Подтвердить запись</button>
+    </div>
+  </main>
+
+  <script src="liquid-glass.js"></script>
+  <script>
+    if (window.LiquidGlass) {
+      LiquidGlass.createLiquidGlass(document.getElementById('glassBackBtn'), {
+        radius: 34, rim: 1.15, blur: 24, saturate: 1.35, reflect: true, promote: '.screen-scroll'
+      });
+      LiquidGlass.createLiquidGlass(document.getElementById('confirmBtn'), {
+        radius: 34, rim: 1.15, blur: 24, saturate: 1.35, reflect: true, promote: '.screen-scroll'
+      });
+    }
+    const SERVICES = {
+      field: {
+        name: 'Поле для гольфа', short: 'Поле', icon: '<path d="M34 32L49.3954 26.4406C50.2759 26.1226 50.2759 24.8774 49.3954 24.5594L34 19V32ZM34 32V44"/><ellipse cx="34" cy="44.5" rx="10" ry="5.5"/>', viewBox: '0 0 70 70',
+        slots: ['08:00', '08:30', '09:00', '09:30', '10:30', '12:00', '14:30', '16:00'],
+        busy: ['09:00', '10:30'], guestLabel: 'Игроки', guestSub: 'Вы + гости по приглашению', maxGuests: 4
+      },
+      coach: {
+        name: 'Урок с тренером', short: 'Тренер', icon: '<path d="M34.5 27L30 22H28.6614C26.947 22 25.2922 22.6292 24.0108 23.7681L17 30L23 36L25 34V50H45V34.5L47 36L53 30L45.9892 23.7681C44.7078 22.6292 43.053 22 41.3386 22H39L34.5 27Z"/>', viewBox: '0 0 70 70',
+        slots: ['10:00', '11:30', '15:00', '16:30', '18:30', '19:30'], busy: ['11:30', '16:30'],
+        guestLabel: 'Ученики', guestSub: 'Индивидуальный урок · 60 минут', maxGuests: 2
+      },
+      range: {
+        name: 'Тренировка ударов', short: 'Рейндж', icon: '<circle cx="35" cy="36" r="15"/><circle cx="35" cy="36" r="9"/><circle cx="35" cy="36" r="2"/>', viewBox: '0 0 70 70',
+        slots: ['09:00', '10:00', '11:00', '12:00', '13:00', '15:00', '17:00', '18:00', '19:00'],
+        busy: ['11:00', '18:00'], guestLabel: 'Помосты', guestSub: '30 крытых помостов · 60 минут', maxGuests: 3
+      },
+      simulator: {
+        name: 'Симулятор Golfzon', short: 'Симулятор', icon: '<path d="M35 25H24C22.3431 25 21 26.3431 21 28V42C21 43.6569 22.3431 45 24 45H46C47.6569 45 49 43.6569 49 42V28C49 26.3431 47.6569 25 46 25H43"/><path d="M30.0043 49.0364H35.0043M35.0043 49.0364H40.0043M35.0043 49.0364L34.9998 45"/><path d="M39 16V36M39 36V37C39 38.1046 38.1046 39 37 39H30.3304C29.1689 39 28.3359 37.8804 28.6696 36.7679L29.0724 35.4253C29.3262 34.5793 30.1048 34 30.9881 34H32.9722C34.9465 34 36.8766 34.5844 38.5192 35.6795L39 36Z"/>', viewBox: '0 0 70 70',
+        slots: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '20:30'], busy: ['19:00'],
+        guestLabel: 'Игроки', guestSub: 'Golfzon Vision · 90 минут', maxGuests: 4
+      },
+      restaurant: {
+        name: 'Village Kitchen', short: 'Ресторан', icon: '<path d="M17 43H53"/><path d="M20 39H50V38C50 29.7157 43.2843 23 35 23C26.7157 23 20 29.7157 20 38V39Z"/><path d="M35 20V23"/>', viewBox: '0 0 70 70',
+        slots: ['12:30', '14:00', '18:30', '19:30', '20:30', '21:00'], busy: ['19:30'],
+        guestLabel: 'Гости', guestSub: 'Скидка члена −10 % на кухню', maxGuests: 8
+      },
+      tournament: {
+        name: 'Winter Is Coming Cup', short: 'Турнир', icon: '<path d="M27 21H43V31.4575C43 34.9054 41.2238 38.1101 38.3 39.9375L35 42L31.7 39.9375C28.7762 38.1101 27 34.9054 27 31.4575V21Z"/><path d="M35 42V46M35 46H32C31.4477 46 31 46.4477 31 47V52M35 46H38C38.5523 46 39 46.4477 39 47V52M31 52H39M31 52H29M39 52H41"/><path d="M26.9999 24H21.9999L22 29.9163C22 32.1236 23.2119 34.1526 25.1554 35.199L28.5 37"/><path d="M43 24H48L47.9999 29.7919C47.9999 32.0645 46.7159 34.142 44.6833 35.1583L42 36.5"/>', viewBox: '0 0 70 70',
+        slots: ['10:00', '12:00', '14:00', '16:00'], busy: ['10:00'],
+        guestLabel: 'Участники', guestSub: '26 декабря · симуляторы Golfzon', maxGuests: 2
+      }
+    };
+
+    const DAYS = [
+      { d: 17, w: 'Чт', label: '17 декабря, четверг', weekend: false, monday: false },
+      { d: 18, w: 'Пт', label: '18 декабря, пятница', weekend: false, monday: false },
+      { d: 19, w: 'Сб', label: '19 декабря, суббота', weekend: true, monday: false },
+      { d: 20, w: 'Вс', label: '20 декабря, воскресенье', weekend: true, monday: false },
+      { d: 21, w: 'Пн', label: '21 декабря, понедельник', weekend: false, monday: true },
+      { d: 22, w: 'Вт', label: '22 декабря, вторник', weekend: false, monday: false },
+      { d: 23, w: 'Ср', label: '23 декабря, среда', weekend: false, monday: false }
+    ];
+
+    const fmtRub = (n) => n.toLocaleString('ru-RU') + '\u00A0₽';
+    const params = new URLSearchParams(location.search);
+    const isReschedule = params.get('reschedule') === '1';
+    let state = {
+      service: SERVICES[params.get('service')] ? params.get('service') : null,
+      dayIdx: null,
+      slot: null,
+      guests: 1,
+      coach: 'Алексей Смирнов',
+      hall: 'Зал «Ротонда»',
+      clubs: false,
+      cart: false,
+      pay: 'Сбер ·· 4821',
+      calendar: true
+    };
+
+    if (isReschedule) {
+      document.getElementById('pageTitle').textContent = 'Перенос записи';
+      document.getElementById('confirmBtn').textContent = 'Перенести запись';
+      state.dayIdx = 2;
+      state.slot = '08:30';
+    }
+
+    const grid = document.getElementById('serviceGrid');
+    grid.innerHTML = Object.entries(SERVICES).map(([key, s]) => `
+      <button type="button" class="service-pill ${key === state.service ? 'selected' : ''}" data-service="${key}">
+        <svg width="${s.viewBox ? 42 : 24}" height="${s.viewBox ? 42 : 24}" viewBox="${s.viewBox || '0 0 24 24'}" fill="none" stroke="currentColor" stroke-width="${s.viewBox ? 2.4 : 1.5}" stroke-linecap="round" stroke-linejoin="round">${s.icon}</svg>
+        <span>${s.short}</span>
+      </button>
+    `).join('');
+
+    const strip = document.getElementById('dateStrip');
+    strip.innerHTML = DAYS.map((day, i) => `
+      <button type="button" class="cal-day ${i === state.dayIdx ? 'active' : ''}" data-day="${i}">
+        <span class="cal-weekday">${day.w}</span>
+        <span class="cal-num">${day.d}</span>
+        <span class="cal-dot cal-dot-empty"></span>
+      </button>
+    `).join('');
+
+    function calcPrice() {
+      if (!state.service || state.dayIdx === null) return { total: 0, discount: null };
+      const s = SERVICES[state.service];
+      const day = DAYS[state.dayIdx];
+      const hour = parseInt(state.slot || '09:00', 10);
+      if (state.service === 'restaurant') return { total: 0, discount: '−10 % на кухню в клубе', label: 'Без предоплаты' };
+      if (state.service === 'tournament') return { total: 0, discount: 'Приоритет члена клуба', label: 'Без взноса' };
+      if (state.service === 'field') {
+        const base = day.weekend ? 8000 : (hour < 14 ? 6000 : 8000);
+        const guestPrice = Math.round(base * 0.85);
+        const guestsTotal = (state.guests - 1) * guestPrice;
+        const extras = (state.clubs ? 1500 : 0) + (state.cart ? 500 : 0);
+        return { total: guestsTotal + extras, discount: state.guests > 1 ? `Гостю −15 % (${fmtRub(guestPrice)}/чел.)` : null };
+      }
+      if (state.service === 'coach') return { total: 5000 * state.guests, discount: null };
+      if (state.service === 'range') return { total: 2000 * state.guests, discount: null };
+      return { total: 4000, discount: null };
+    }
+
+    function render() {
+      const s = state.service ? SERVICES[state.service] : null;
+      const day = state.dayIdx !== null ? DAYS[state.dayIdx] : null;
+
+      document.querySelectorAll('.service-pill').forEach((el) => el.classList.toggle('selected', el.dataset.service === state.service));
+      document.querySelectorAll('.cal-day').forEach((el) => el.classList.toggle('active', Number(el.dataset.day) === state.dayIdx));
+
+      const isMondayRange = Boolean(day && day.monday && state.service === 'range');
+      const hint = document.getElementById('dayHint');
+      if (day && day.d === 19 && state.service === 'field') {
+        hint.hidden = false;
+        document.getElementById('dayHintText').textContent = 'К 09:00 ожидается дождь. Можно выбрать более поздний старт или перенести тренировку на симулятор.';
+      } else if (isMondayRange) {
+        hint.hidden = false;
+        document.getElementById('dayHintText').textContent = 'В понедельник тренировочное поле открыто с 12:00 до 21:00. Утренние слоты недоступны.';
+      } else {
+        hint.hidden = true;
+      }
+
+      if (s && day) {
+        document.getElementById('slotGrid').innerHTML = s.slots.map((t) => {
+          const disabled = s.busy.includes(t) || (isMondayRange && parseInt(t, 10) < 12);
+          return `<button type="button" class="slot-pill ${state.slot === t ? 'selected' : ''}" data-slot="${t}" ${disabled ? 'disabled' : ''}>${t}</button>`;
+        }).join('');
+      } else {
+        document.getElementById('slotGrid').innerHTML = '';
+      }
+
+      if (state.slot && (!s || s.busy.includes(state.slot) || (isMondayRange && parseInt(state.slot, 10) < 12))) {
+        state.slot = null;
+      }
+
+      document.getElementById('coachOptions').hidden = state.service !== 'coach';
+      document.getElementById('hallOptions').hidden = state.service !== 'restaurant';
+      document.getElementById('extrasBlock').hidden = state.service !== 'field';
+      document.getElementById('guestsTitle').textContent = s ? s.guestLabel : 'Участники';
+      document.getElementById('guestsSub').textContent = s ? s.guestSub : 'Сначала выберите услугу';
+      document.getElementById('guestCount').textContent = state.guests;
+      document.getElementById('guestMinus').disabled = state.guests <= 1;
+      document.getElementById('guestPlus').disabled = !s || state.guests >= s.maxGuests;
+
+      const price = calcPrice();
+      document.getElementById('sumService').textContent = s ? (state.service === 'coach' ? `${s.name} · ${state.coach}` : (state.service === 'restaurant' ? `${s.name} · ${state.hall}` : s.name)) : '—';
+      document.getElementById('sumDate').textContent = day ? (state.slot ? `${day.label}, ${state.slot}` : day.label) : '—';
+      document.getElementById('sumGuests').textContent = `${state.guests} чел.`;
+      document.getElementById('sumDiscountRow').hidden = !price.discount;
+      if (price.discount) document.getElementById('sumDiscount').textContent = price.discount;
+      document.getElementById('sumTotal').textContent = s ? (price.total === 0 && state.service === 'restaurant' ? '0 ₽' : fmtRub(price.total)) : '—';
+      document.getElementById('paymentBlock').hidden = !s || (price.total === 0 && state.service !== 'field');
+
+      const confirmBtn = document.getElementById('confirmBtn');
+      if (!state.service) {
+        confirmBtn.textContent = 'Выберите услугу';
+      } else if (state.dayIdx === null) {
+        confirmBtn.textContent = 'Выберите дату';
+      } else if (!state.slot) {
+        confirmBtn.textContent = 'Выберите время';
+      } else {
+        confirmBtn.textContent = isReschedule ? 'Перенести запись' : (price.total > 0 && state.pay === 'Сбер ·· 4821' ? `Оплатить ${fmtRub(price.total)}` : 'Подтвердить запись');
+      }
+      confirmBtn.disabled = !state.service || state.dayIdx === null || !state.slot;
+    }
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-service]');
+      if (!btn) return;
+      if (state.service !== btn.dataset.service) {
+        state.service = btn.dataset.service;
+        state.dayIdx = null;
+        state.slot = null;
+        state.guests = 1;
+      }
+      render();
+    });
+
+    strip.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-day]');
+      if (!btn) return;
+      state.dayIdx = Number(btn.dataset.day);
+      render();
+    });
+
+    document.getElementById('slotGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-slot]');
+      if (!btn || btn.disabled) return;
+      state.slot = btn.dataset.slot;
+      render();
+    });
+
+    document.getElementById('guestMinus').addEventListener('click', () => { if (state.guests > 1) { state.guests--; render(); } });
+    document.getElementById('guestPlus').addEventListener('click', () => { if (state.guests < SERVICES[state.service].maxGuests) { state.guests++; render(); } });
+
+    document.getElementById('coachOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-coach]');
+      if (!btn) return;
+      state.coach = btn.dataset.coach;
+      document.querySelectorAll('[data-coach]').forEach((el) => el.classList.toggle('selected', el === btn));
+      render();
+    });
+
+    document.getElementById('hallOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hall]');
+      if (!btn) return;
+      state.hall = btn.dataset.hall;
+      document.querySelectorAll('[data-hall]').forEach((el) => el.classList.toggle('selected', el === btn));
+      render();
+    });
+
+    document.getElementById('extraClubs').addEventListener('click', () => {
+      state.clubs = !state.clubs;
+      document.getElementById('extraClubs').classList.toggle('selected', state.clubs);
+      render();
+    });
+    document.getElementById('extraCart').addEventListener('click', () => {
+      state.cart = !state.cart;
+      document.getElementById('extraCart').classList.toggle('selected', state.cart);
+      render();
+    });
+
+    document.getElementById('paymentBlock').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pay]');
+      if (!btn) return;
+      state.pay = btn.dataset.pay;
+      document.querySelectorAll('[data-pay]').forEach((el) => el.classList.toggle('selected', el === btn));
+      render();
+    });
+
+    document.getElementById('calendarToggle').addEventListener('click', (e) => {
+      state.calendar = !state.calendar;
+      e.currentTarget.classList.toggle('on', state.calendar);
+      e.currentTarget.setAttribute('aria-pressed', String(state.calendar));
+    });
+
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      if (!state.slot) return;
+      const s = SERVICES[state.service];
+      const day = DAYS[state.dayIdx];
+      document.getElementById('successTitle').textContent = isReschedule ? 'Запись перенесена' : 'Вы записаны';
+      document.getElementById('successService').textContent = state.service === 'coach' ? `${s.name} · ${state.coach}` : s.name;
+      document.getElementById('successMeta').innerHTML = `${day.label} в ${state.slot}<br>${state.guests} чел. · ${state.service === 'restaurant' ? state.hall : 'МГГК, Довженко, 1'}`;
+      document.getElementById('successPay').textContent = state.pay === 'Сбер ·· 4821' ? 'Оплачено · чек на e-mail' : 'Оплата на месте';
+      document.getElementById('bookingForm').hidden = true;
+      document.getElementById('bookingBar').hidden = true;
+      document.getElementById('bookingSuccess').hidden = false;
+      document.getElementById('bookingScroll').scrollTop = 0;
+    });
+
+    render();
+  </script>
+</body>
+</html>
