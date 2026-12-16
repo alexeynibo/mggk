@@ -6,6 +6,7 @@
   <title>МГГК — Консьерж</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="liquid-glass.css">
+  <link rel="stylesheet" href="dark.css">
 </head>
 <body>
   <main class="app-screen app-screen-concierge">
@@ -29,21 +30,21 @@
           <div class="concierge-welcome-shadow" aria-hidden="true"><div></div></div>
           <img src="concierge-bowtie.webp" alt="" width="54" height="28">
         </div>
-        <div class="sub-label">Личный консьерж · на связи</div>
+        <div class="sub-label">Личный консьерж · на&nbsp;связи</div>
         <div class="sub-title">Добрый день, Александр</div>
-        <p class="concierge-welcome-text">В субботу к 09:00, на время вашей игры, обещают дождь. Могу перенести время на поле или подготовить симулятор.</p>
+        <p class="concierge-welcome-text">В&nbsp;субботу к&nbsp;09:00, на&nbsp;время вашей игры, обещают дождь. Могу перенести время на&nbsp;поле или&nbsp;подготовить симулятор.</p>
         <div class="chip-row">
-          <button type="button" class="action-chip action-chip-dark" data-reply="Перенести игру на воскресенье утром">Перенести игру</button>
-          <button type="button" class="action-chip action-chip-dark" data-reply="Подготовьте симулятор в субботу в 09:00">Симулятор</button>
+          <button type="button" class="action-chip action-chip-dark" data-reply="Перенести игру на&nbsp;воскресенье утром">Перенести игру</button>
+          <button type="button" class="action-chip action-chip-dark" data-reply="Подготовьте симулятор в&nbsp;субботу в&nbsp;09:00">Симулятор</button>
         </div>
       </section>
 
       <div class="chat-thread">
         <div class="bubble bubble-user">
-          Хочу с тренером в четверг после 18:00
+          Хочу с&nbsp;тренером в&nbsp;четверг после 18:00
         </div>
         <div class="bubble bubble-assistant">
-          В четверг, 18 декабря, после 18:00 свободны два варианта. Взнос оплачен, могу записать сразу:
+          В&nbsp;четверг, 18 декабря, после 18:00 свободны два варианта. Взнос оплачен, могу записать сразу:
         </div>
 
         <div class="slot-options">
@@ -67,13 +68,13 @@
           </div>
         </div>
 
-        <div class="chat-note">Членство активно · слоты проверены в расписании</div>
+        <div class="chat-note">Членство активно · слоты проверены в&nbsp;расписании</div>
       </div>
     </div>
 
     <div class="quick-prompts" aria-label="Быстрые запросы">
-      <button type="button" class="action-chip" data-reply="Проверьте поле на 9 января в 09:00">Поле на 9 января</button>
-      <button type="button" class="action-chip" data-reply="Забронируйте столик после игры в четверг">Столик на ужин</button>
+      <button type="button" class="action-chip" data-reply="Проверьте поле на 9 января в 09:00">Поле на&nbsp;9 января</button>
+      <button type="button" class="action-chip" data-reply="Забронируйте столик после игры в четверг">Столик на&nbsp;ужин</button>
       <button type="button" class="action-chip" data-reply="Хочу пригласить гостя на поле">Пригласить гостя</button>
     </div>
 
@@ -89,7 +90,7 @@
       </div>
     </form>
 
-    <nav class="bottom-nav" aria-label="Основная навигация">
+    <nav class="bottom-nav" data-lg-dark="1" aria-label="Основная навигация">
       <a href="index.html" class="nav-item">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 19.5H5.5C4.94772 19.5 4.5 19.0523 4.5 18.5V11.9346C4.5 11.6574 4.61505 11.3926 4.81768 11.2035L11.3177 5.13683C11.7019 4.77824 12.2981 4.77824 12.6823 5.13683L19.1823 11.2035C19.385 11.3926 19.5 11.6574 19.5 11.9346V18.5C19.5 19.0523 19.0523 19.5 18.5 19.5H14.5V14.5H9.5V19.5Z"/></svg>
         <span class="nav-label">Главная</span>
@@ -135,12 +136,12 @@
       addBubble(text, true);
       setTimeout(() => {
         const reply = text.includes('9 января')
-          ? 'На субботу, 9 января, в 09:00 поле свободно. Закрепить за вами ти-тайм на 9 лунок?'
+          ? 'На\u00A0субботу, 9\u00A0января, в\u00A009:00 поле свободно. Закрепить за\u00A0вами ти-тайм на\u00A09\u00A0лунок?'
           : text.includes('столик')
-            ? 'Забронировал столик в зале «Ротонда» на четверг в 21:00. К вашему выходу с поля всё будет готово.'
+            ? 'Забронировал столик в\u00A0зале «Ротонда» на\u00A0четверг в\u00A021:00. К\u00A0вашему выходу с\u00A0поля всё будет готово.'
             : text.includes('гостя')
-              ? 'В декабре у вас осталось 2 приглашения. Напишите имя гостя — оформлю пропуск и скидку 15 % на игру.'
-              : 'Проверю расписание и предложу ближайшие свободные слоты.';
+              ? 'В\u00A0декабре у\u00A0вас осталось 2\u00A0приглашения. Напишите имя гостя\u00A0— оформлю пропуск и\u00A0скидку 15\u00A0% на\u00A0игру.'
+              : 'Проверю расписание и\u00A0предложу ближайшие свободные слоты.';
         addBubble(reply, false);
       }, 450);
     }

@@ -6,11 +6,12 @@
   <title>МГГК — Личный кабинет</title>
   <script>
     (function () {
+      const TEMP_DISABLE_INTRO = false;
       const nav = performance.getEntriesByType('navigation')[0];
       const isReload = nav && nav.type === 'reload';
       const isInternal = document.referrer && new URL(document.referrer).origin === location.origin;
       const seen = sessionStorage.getItem('mgkk_intro_seen') === '1';
-      if (!isReload && (seen || isInternal)) {
+      if (TEMP_DISABLE_INTRO || (!isReload && (seen || isInternal))) {
         document.documentElement.classList.add('skip-intro');
       } else {
         sessionStorage.setItem('mgkk_intro_seen', '1');
@@ -22,6 +23,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/RobotoSlab-700-cyrillic.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="liquid-glass.css">
+  <link rel="stylesheet" href="dark.css">
   <style>
     .preloader {
       position: fixed;
@@ -85,7 +87,7 @@
     <div class="intro-overlay" id="introOverlay" aria-hidden="true">
       <video class="intro-video intro-video-bg" id="introVideoBg" muted playsinline preload="auto"></video>
       <video class="intro-video intro-video-fg" id="introVideo" muted playsinline preload="auto"></video>
-      <button type="button" class="intro-skip-btn" id="introSkipBtn"><span>Пропустить</span></button>
+      <button type="button" class="intro-skip-btn" id="introSkipBtn" data-lg-dark="1"><span>Пропустить</span></button>
     </div>
     <div class="screen-scroll">
       <header class="top-bar">
@@ -156,8 +158,8 @@
             <div class="visit-card-time">09:00</div>
           </a>
           <div class="visit-card-actions">
-            <a href="assistant.html" class="visit-btn visit-btn-move">Перенести</a>
-            <a href="assistant.html" class="visit-btn visit-btn-guest">+ Гость</a>
+            <a href="assistant.html" class="visit-btn visit-btn-move">Перенос</a>
+            <a href="assistant.html" class="visit-btn visit-btn-guest">+Гость</a>
           </div>
         </article>
         <article class="visit-card">
@@ -170,7 +172,7 @@
             <div class="visit-card-time">18:30</div>
           </a>
           <div class="visit-card-actions">
-            <a href="assistant.html" class="visit-btn visit-btn-move">Перенести</a>
+            <a href="assistant.html" class="visit-btn visit-btn-move">Перенос</a>
           </div>
         </article>
         <article class="visit-card">
@@ -183,7 +185,7 @@
             <div class="visit-card-time">19:30</div>
           </a>
           <div class="visit-card-actions">
-            <a href="assistant.html" class="visit-btn visit-btn-move">Перенести</a>
+            <a href="assistant.html" class="visit-btn visit-btn-move">Перенос</a>
           </div>
         </article>
       </section>
@@ -253,14 +255,14 @@
         </div>
         <div class="promo-list" id="promoList">
           <a href="booking-new.html?service=restaurant" class="promo-card">
-            <div class="promo-tag">Ресторан −10 %</div>
-            <div class="promo-name">Ужин от шефа по&nbsp;будням</div>
+            <div class="promo-tag">Ресторан −10&nbsp;%</div>
+            <div class="promo-name">Ужин от&nbsp;шефа по&nbsp;будням</div>
             <span class="promo-chip">Забронировать столик</span>
           </a>
           <a href="booking-new.html?service=coach" class="promo-card">
             <div class="promo-tag">Академия · Набор</div>
-            <div class="promo-name">I Love Play Golf для начинающих</div>
-            <span class="promo-chip">Записаться на занятие</span>
+            <div class="promo-name">I Love Play Golf для&nbsp;начинающих</div>
+            <span class="promo-chip">Записаться на&nbsp;занятие</span>
           </a>
           <a href="booking-new.html?service=tournament" class="promo-card">
             <div class="promo-tag">Турниры · Симулятор</div>
@@ -269,19 +271,19 @@
           </a>
           <a href="booking-new.html?service=coach" class="promo-card">
             <div class="promo-tag">Капитан клуба · Тур</div>
-            <div class="promo-name">Экскурсия и первые удары с тренером</div>
-            <span class="promo-chip">Записаться на тур</span>
+            <div class="promo-name">Экскурсия и&nbsp;первые удары с&nbsp;тренером</div>
+            <span class="promo-chip">Записаться на&nbsp;тур</span>
           </a>
           <a href="booking-new.html?service=tournament" class="promo-card">
             <div class="promo-tag">Традиции клуба · Поле</div>
             <div class="promo-name">Осенний турнир «Чайник Трофи»</div>
-            <span class="promo-chip">Узнать о турнире</span>
+            <span class="promo-chip">Узнать о&nbsp;турнире</span>
           </a>
         </div>
       </section>
     </div>
 
-    <nav class="bottom-nav" aria-label="Основная навигация">
+    <nav class="bottom-nav" data-lg-dark="1" aria-label="Основная навигация">
       <a href="index.html" class="nav-item active">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 19.5H5.5C4.94772 19.5 4.5 19.0523 4.5 18.5V11.9346C4.5 11.6574 4.61505 11.3926 4.81768 11.2035L11.3177 5.13683C11.7019 4.77824 12.2981 4.77824 12.6823 5.13683L19.1823 11.2035C19.385 11.3926 19.5 11.6574 19.5 11.9346V18.5C19.5 19.0523 19.0523 19.5 18.5 19.5H14.5V14.5H9.5V19.5Z"/></svg>
         <span class="nav-label">Главная</span>
@@ -416,7 +418,7 @@
         try {
           const res = await fetch('intro.mp4');
           if (!res.ok) throw new Error('fetch failed');
-          const total = Number(res.headers.get('content-length')) || 326975;
+          const total = Number(res.headers.get('content-length')) || 308705;
           if (!res.body || !res.body.getReader) {
             const blob = await res.blob();
             videoFraction = 1;
@@ -465,10 +467,13 @@
         if (bgVideo && !bgVideo.paused && Math.abs(bgVideo.currentTime - video.currentTime) > 0.05) {
           bgVideo.currentTime = video.currentTime;
         }
-        if (video.duration && video.duration - video.currentTime <= 2.0 && skipBtn) {
+        if (video.duration && video.duration - video.currentTime <= 1.3 && skipBtn) {
           skipBtn.classList.add('is-hidden');
         }
-        if (video.duration && video.duration - video.currentTime <= 1.0) {
+        if (video.duration && video.duration - video.currentTime <= 1.25) {
+          document.documentElement.classList.add('intro-reveal');
+        }
+        if (video.duration && video.duration - video.currentTime <= 0.4) {
           fadeOutIntro();
         }
         introRaf = requestAnimationFrame(checkTimings);
@@ -477,18 +482,19 @@
       function removeIntro() {
         if (introFinished) return;
         introFinished = true;
-        document.documentElement.classList.remove('intro-lock');
+        document.documentElement.classList.remove('intro-lock', 'intro-reveal');
         clearTimeout(safetyTimer);
         cancelAnimationFrame(introRaf);
         overlay.hidden = true;
         overlay.remove();
+        if (window.initNavGlass) window.initNavGlass();
       }
 
       function fadeOutIntro(fast) {
         if (introFinished || overlay.classList.contains('is-fading')) return;
         if (fast) overlay.classList.add('is-skipped');
         overlay.classList.add('is-fading');
-        setTimeout(removeIntro, fast ? 280 : 1050);
+        setTimeout(removeIntro, fast ? 280 : 450);
       }
 
       function playIntroVideos() {
@@ -542,7 +548,7 @@
       if (skipBtn) {
         skipBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          document.documentElement.classList.remove('intro-lock');
+          document.documentElement.classList.add('intro-reveal');
           fadeOutIntro(true);
         });
       }
@@ -560,7 +566,9 @@
     const appScreen = document.querySelector('.app-screen');
     const screenScroll = document.querySelector('.screen-scroll');
 
-    if (window.LiquidGlass) {
+    window.initNavGlass = function () {
+      if (window.navGlassReady || !window.LiquidGlass) return;
+      window.navGlassReady = true;
       LiquidGlass.createLiquidGlass(document.querySelector('.bottom-nav'), {
         radius: 32,
         rim: 1.15,
@@ -569,6 +577,9 @@
         reflect: true,
         promote: '.screen-scroll'
       });
+    };
+    if (document.documentElement.classList.contains('skip-intro')) {
+      window.initNavGlass();
     }
 
     const card = document.getElementById('accessCard');
@@ -726,14 +737,14 @@
 
     const conciergeNotes = [
       {
-        text: 'На&nbsp;субботу к&nbsp;09:00 обещают дождь. Перенести игру или подготовить симулятор?',
+        text: 'На&nbsp;субботу к&nbsp;09:00 обещают дождь. Перенести игру или&nbsp;подготовить симулятор?',
         actions: [
           { label: 'Перенести', href: 'booking-new.html?reschedule=1&service=field' },
           { label: 'Симулятор', href: 'booking-new.html?service=simulator' }
         ]
       },
       {
-        text: 'В&nbsp;четверг вы заканчиваете игру поздно. Не желаете столик на&nbsp;ужин после игры?',
+        text: 'В&nbsp;четверг вы заканчиваете игру поздно. Не&nbsp;желаете столик на&nbsp;ужин после игры?',
         actions: [
           { label: 'Забронировать столик', href: 'booking-new.html?service=restaurant' }
         ]
@@ -912,13 +923,13 @@
         {
           selector: '#accessCard',
           title: 'Персональная карта',
-          text: 'Статус, срок действия и&nbsp;QR-пропуск заменяют пластик. Оборот раскрывается на&nbsp;весь экран для сканирования.'
+          text: 'Статус, срок действия и&nbsp;QR-пропуск заменяют пластик. Оборот раскрывается на&nbsp;весь экран для&nbsp;сканирования.'
         },
         {
           selector: '.visits-slider',
           title: 'Ближайшие записи',
           lineOffset: 14,
-          text: 'Дата, время и&nbsp;действия «Перенести» и&nbsp;«Добавить гостя» доступны сразу, без перехода в&nbsp;глубину раздела. Одновременно важные напоминания и&nbsp;удобный функционал.'
+          text: 'Дата, время и&nbsp;действия «Перенос» и&nbsp;«Добавить гостя» доступны сразу, без перехода в&nbsp;глубину раздела. Одновременно важные напоминания и&nbsp;удобный функционал.'
         },
         {
           selector: '.services-section',
