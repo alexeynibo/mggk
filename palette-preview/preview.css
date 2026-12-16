@@ -1,0 +1,368 @@
+.palette-body {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  padding: 0;
+  background: #E6E5E0;
+  background-image: radial-gradient(circle at 50% 0%, #F0EFEA 0%, #DCDAD3 100%);
+}
+
+.palette-page-header {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 28px 8px;
+}
+
+.palette-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(35, 38, 42, 0.1);
+  font-size: 12px;
+  font-weight: 500;
+  color: #26231F;
+  margin-bottom: 18px;
+}
+
+.palette-back:hover {
+  background: #ffffff;
+}
+
+.palette-page-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #26231F;
+  margin-bottom: 8px;
+}
+
+.palette-page-subtitle {
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #64615B;
+}
+
+.palette-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 28px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px 32px;
+}
+
+.palette-column {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.palette-meta {
+  padding: 0 2px;
+}
+
+.palette-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: #26231F;
+  margin-bottom: 6px;
+}
+
+.palette-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #64615B;
+  margin-bottom: 12px;
+}
+
+.palette-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding-right: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(35, 38, 42, 0.08);
+}
+
+.swatch::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.swatch i {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #55524C;
+}
+
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  border-radius: 35px;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+  box-shadow: 0 0 0 7px #22211f, 0 28px 60px rgba(24, 26, 30, 0.18);
+}
+
+.phone-frame .app-screen {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.phone-frame .bottom-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--nav-border);
+  box-shadow: 0 8px 24px rgba(20, 22, 26, 0.1);
+}
+
+/* Без антиквы Roboto Slab вне карты клиента */
+.variant-a .club-name,
+.variant-b .club-name,
+.variant-c .club-name {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.variant-a .visit-card-day,
+.variant-b .visit-card-day,
+.variant-c .visit-card-day {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.variant-a .services-title,
+.variant-a .promo-title,
+.variant-b .services-title,
+.variant-b .promo-title,
+.variant-c .services-title,
+.variant-c .promo-title {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.variant-a .concierge-text,
+.variant-b .concierge-text,
+.variant-c .concierge-text {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+.variant-a .promo-name,
+.variant-b .promo-name,
+.variant-c .promo-name {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* A. Серый и золото — оригинал, только серый фон вместо бежевого */
+.variant-a {
+  --bg: #ECEEEF;
+  --nav-bg: rgba(248, 249, 250, 0.74);
+  --nav-border: rgba(255, 255, 255, 0.65);
+}
+
+.variant-a .screen-scroll {
+  background-image: url("bg-grey.svg");
+}
+
+/* B. Серый, золото и бордо */
+.variant-b {
+  --bg: #ECEEEF;
+  --burgundy: #6C2031;
+  --nav-bg: rgba(248, 249, 250, 0.74);
+  --nav-border: rgba(255, 255, 255, 0.65);
+}
+
+.variant-b .screen-scroll {
+  background-image: url("bg-grey.svg");
+}
+
+.variant-b .visit-btn-move {
+  background: #F3E7EA;
+  color: #6C2031;
+}
+
+.variant-b .visit-btn-guest {
+  background: #6C2031;
+  color: #FFFFFF;
+}
+
+.variant-b .nav-item {
+  color: #6C2031;
+}
+
+.variant-b .nav-item.active {
+  background: #FFFFFF;
+  color: #6C2031;
+}
+
+.variant-b .concierge-chip {
+  background: #F3E7EA;
+  border-color: transparent;
+  color: #6C2031;
+}
+
+.variant-b .promo-card {
+  border-color: rgba(150, 74, 92, 0.48);
+  background:
+    linear-gradient(to bottom right, rgba(108, 32, 49, 0.62) 0%, rgba(0, 0, 0, 0.74) 77%, rgba(48, 15, 24, 0.72) 100%),
+    url("../card-topo.webp") calc(var(--card-index, 0) * -254px) 50% / 1320px auto no-repeat;
+}
+
+/* C. Графит и золото — цельный тёмный экран без отдельной шапки */
+.variant-c {
+  --bg: #181A1D;
+  --surface: #23262B;
+  --pine: #F3EFE6;
+  --brass: #A6835F;
+  --brass-light: #CDB38D;
+  --ink: #F3EFE6;
+  --muted: #A39C92;
+  --line: #35393F;
+  --nav-bg: rgba(35, 38, 43, 0.86);
+  --nav-border: rgba(255, 255, 255, 0.08);
+}
+
+.variant-c .screen-scroll {
+  background-image: url("bg-c.svg");
+}
+
+.variant-c .club-name {
+  color: #F3EFE6;
+}
+
+.variant-c .club-sub {
+  color: #CDB38D;
+}
+
+.variant-c .call-btn {
+  background: #23262B;
+  color: #F3EFE6;
+  box-shadow: none;
+}
+
+.variant-c .access-card {
+  box-shadow: 0 28px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.variant-c .card-front {
+  border-color: rgba(205, 179, 141, 0.38);
+}
+
+.variant-c .qr-toggle {
+  color: #181A1D;
+}
+
+.variant-c .visit-card {
+  background: #23262B;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.variant-c .visit-btn-move {
+  background: #34383F;
+  color: #F3EFE6;
+}
+
+.variant-c .visit-btn-guest {
+  background: #DDA133;
+  color: #181A1D;
+}
+
+.variant-c .service-circle {
+  background: #23262B;
+  color: #F3EFE6;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.variant-c .service-label {
+  color: #E8E4DC;
+}
+
+.variant-c .concierge-card {
+  background: #F3EFE6;
+}
+
+.variant-c .concierge-text {
+  color: #26231F;
+}
+
+.variant-c .concierge-chip {
+  color: #26231F;
+}
+
+.variant-c .promo-card {
+  border-color: rgba(205, 179, 141, 0.38);
+}
+
+.variant-c .nav-item.active {
+  background: #F3EFE6;
+  color: #181A1D;
+}
+
+@media (max-width: 600px) {
+  .palette-page-header {
+    padding: 24px 18px 4px;
+  }
+
+  .palette-page-title {
+    font-size: 22px;
+  }
+
+  .palette-grid {
+    padding: 20px 18px 40px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .palette-column {
+    width: 100%;
+    max-width: 390px;
+    flex: 0 0 auto;
+  }
+
+  .phone-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 844;
+  }
+}

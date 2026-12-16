@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>МГГК — варианты палитры</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body class="palette-body">
+  <header class="palette-page-header">
+    <a class="palette-back" href="../index.html">← К текущему дизайну</a>
+    <h1 class="palette-page-title">Три варианта палитры главного экрана</h1>
+    <p class="palette-page-subtitle">Уходим от тёплого бежевого фона, похожего на Claude. Внутри каждого телефона экран можно прокручивать. Основной макет не изменён.</p>
+  </header>
+
+  <div class="palette-grid">
+    <section class="palette-column">
+      <div class="palette-meta">
+        <h2 class="palette-name">A. Серый и&nbsp;золото</h2>
+        <p class="palette-desc">Оригинальный дизайн без изменений: медный герб, золотые кольца и флажок на карте. Заменён только тёплый бежевый фон на холодный серый.</p>
+        <div class="palette-swatches">
+          <span class="swatch" style="--c:#ECEEEF" title="#ECEEEF"><i>#ECEEEF</i></span>
+          <span class="swatch" style="--c:#26231F" title="#26231F"><i>#26231F</i></span>
+          <span class="swatch" style="--c:#DDA133" title="#DDA133"><i>#DDA133</i></span>
+          <span class="swatch" style="--c:#A6835F" title="#A6835F"><i>#A6835F</i></span>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <main class="app-screen variant-a" data-variant="a"></main>
+      </div>
+    </section>
+
+    <section class="palette-column">
+      <div class="palette-meta">
+        <h2 class="palette-name">B. Серый, золото и&nbsp;бордо</h2>
+        <p class="palette-desc">Тот же серый фон с золотом, плюс клубный бордовый: кнопки записей, иконки нижнего меню, обводка записок консьержа и винный отлив предложений.</p>
+        <div class="palette-swatches">
+          <span class="swatch" style="--c:#ECEEEF" title="#ECEEEF"><i>#ECEEEF</i></span>
+          <span class="swatch" style="--c:#6C2031" title="#6C2031"><i>#6C2031</i></span>
+          <span class="swatch" style="--c:#DDA133" title="#DDA133"><i>#DDA133</i></span>
+          <span class="swatch" style="--c:#26231F" title="#26231F"><i>#26231F</i></span>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <main class="app-screen variant-b" data-variant="b"></main>
+      </div>
+    </section>
+
+    <section class="palette-column">
+      <div class="palette-meta">
+        <h2 class="palette-name">C. Графит и&nbsp;золото</h2>
+        <p class="palette-desc">Цельный тёмный графит на весь экран без отдельной шапки. Золото и медный герб сохранены, карточка консьержа остаётся светлой с чёрной бабочкой.</p>
+        <div class="palette-swatches">
+          <span class="swatch" style="--c:#181A1D" title="#181A1D"><i>#181A1D</i></span>
+          <span class="swatch" style="--c:#26231F" title="#26231F"><i>#26231F</i></span>
+          <span class="swatch" style="--c:#DDA133" title="#DDA133"><i>#DDA133</i></span>
+          <span class="swatch" style="--c:#F3EFE6" title="#F3EFE6"><i>#F3EFE6</i></span>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <main class="app-screen variant-c" data-variant="c"></main>
+      </div>
+    </section>
+  </div>
+
+  <template id="homeTemplate">
+    <div class="screen-scroll">
+      <header class="top-bar">
+        <div class="club-brand">
+          <img src="../logo.webp" alt="" class="club-crest" width="173" height="200">
+          <div class="club-titles">
+            <div class="club-name">МГГК</div>
+            <div class="club-sub">EST 1987 MOSCOW</div>
+          </div>
+        </div>
+        <span class="icon-btn call-btn" aria-label="Позвонить в клуб">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </span>
+      </header>
+
+      <section class="card-scene" aria-label="Карта доступа">
+        <div class="card-tilt">
+          <div class="access-card">
+            <div class="card-face card-front">
+              <svg class="card-flag" width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true">
+                <path d="M12.3631 4.05826L1 0C0.447715 0 0 0.447715 0 1V17C0 17.2761 0.223858 17.5 0.5 17.5C0.776142 17.5 1 17.2761 1 17V10L12.3631 5.94174C13.248 5.62571 13.248 4.37429 12.3631 4.05826Z" fill="#E4AD35"/>
+              </svg>
+              <div class="card-number">№ 0042</div>
+              <div class="card-holder"><span>Морозов</span><span>Александр</span></div>
+              <div class="card-validity">
+                <div class="card-valid-label">Действует до</div>
+                <div class="card-valid-date">31 декабря 2027</div>
+              </div>
+              <div class="qr-toggle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="visits-slider" aria-label="Записи">
+        <article class="visit-card">
+          <div class="visit-card-date"><div class="visit-card-day">19</div><div class="visit-card-month">дек</div></div>
+          <div class="visit-card-info"><div class="visit-card-service">Поле для гольфа</div><div class="visit-card-time">09:00</div></div>
+          <div class="visit-card-actions"><span class="visit-btn visit-btn-move">Перенести</span><span class="visit-btn visit-btn-guest">+ Гость</span></div>
+        </article>
+        <article class="visit-card">
+          <div class="visit-card-date"><div class="visit-card-day">20</div><div class="visit-card-month">дек</div></div>
+          <div class="visit-card-info"><div class="visit-card-service">Урок с&nbsp;тренером</div><div class="visit-card-time">18:30</div></div>
+          <div class="visit-card-actions"><span class="visit-btn visit-btn-move">Перенести</span></div>
+        </article>
+        <article class="visit-card">
+          <div class="visit-card-date"><div class="visit-card-day">23</div><div class="visit-card-month">дек</div></div>
+          <div class="visit-card-info"><div class="visit-card-service">Столик в&nbsp;ресторане</div><div class="visit-card-time">19:30</div></div>
+          <div class="visit-card-actions"><span class="visit-btn visit-btn-move">Перенести</span></div>
+        </article>
+      </section>
+
+      <section class="services-section" aria-label="Услуги клуба">
+        <div class="services-header"><h2 class="services-title">Услуги</h2></div>
+        <div class="services-slider">
+          <div class="service-item">
+            <div class="service-circle"><svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 32L49.3954 26.4406C50.2759 26.1226 50.2759 24.8774 49.3954 24.5594L34 19V32ZM34 32V44"/><ellipse cx="34" cy="44.5" rx="10" ry="5.5"/></svg></div>
+            <span class="service-label">Забронировать поле</span>
+          </div>
+          <div class="service-item">
+            <div class="service-circle"><svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34.5 27L30 22H28.6614C26.947 22 25.2922 22.6292 24.0108 23.7681L17 30L23 36L25 34V50H45V34.5L47 36L53 30L45.9892 23.7681C44.7078 22.6292 43.053 22 41.3386 22H39L34.5 27Z"/></svg></div>
+            <span class="service-label">Записаться к&nbsp;тренеру</span>
+          </div>
+          <div class="service-item">
+            <div class="service-circle"><svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="36" r="15"/><circle cx="35" cy="36" r="9"/><circle cx="35" cy="36" r="2"/></svg></div>
+            <span class="service-label">Тренировка ударов</span>
+          </div>
+          <div class="service-item">
+            <div class="service-circle"><svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 25H24C22.3431 25 21 26.3431 21 28V42C21 43.6569 22.3431 45 24 45H46C47.6569 45 49 43.6569 49 42V28C49 26.3431 47.6569 25 46 25H43"/><path d="M30.0043 49.0364H35.0043M35.0043 49.0364H40.0043M35.0043 49.0364L34.9998 45"/><path d="M39 16V36M39 36V37C39 38.1046 38.1046 39 37 39H30.3304C29.1689 39 28.3359 37.8804 28.6696 36.7679L29.0724 35.4253C29.3262 34.5793 30.1048 34 30.9881 34H32.9722C34.9465 34 36.8766 34.5844 38.5192 35.6795L39 36Z"/></svg></div>
+            <span class="service-label">Симулятор гольфа</span>
+          </div>
+          <div class="service-item">
+            <div class="service-circle"><svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 43H53"/><path d="M20 39H50V38C50 29.7157 43.2843 23 35 23C26.7157 23 20 29.7157 20 38V39Z"/><path d="M35 20V23"/></svg></div>
+            <span class="service-label">Столик в&nbsp;ресторане</span>
+          </div>
+          <div class="service-item">
+            <div class="service-circle"><svg width="54" height="54" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 21H43V31.4575C43 34.9054 41.2238 38.1101 38.3 39.9375L35 42L31.7 39.9375C28.7762 38.1101 27 34.9054 27 31.4575V21Z"/><path d="M35 42V46M35 46H32C31.4477 46 31 46.4477 31 47V52M35 46H38C38.5523 46 39 46.4477 39 47V52M31 52H39M31 52H29M39 52H41"/><path d="M26.9999 24H21.9999L22 29.9163C22 32.1236 23.2119 34.1526 25.1554 35.199L28.5 37"/><path d="M43 24H48L47.9999 29.7919C47.9999 32.0645 46.7159 34.142 44.6833 35.1583L42 36.5"/></svg></div>
+            <span class="service-label">Турниры</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="concierge-wrap">
+        <div class="concierge-bowtie-shadow" aria-hidden="true"><div class="concierge-bowtie-shadow-shape"></div></div>
+        <img src="../concierge-bowtie.webp" alt="" class="concierge-bowtie" width="133" height="68">
+        <section class="concierge-slider" aria-label="Записки консьержа"></section>
+      </div>
+
+      <section class="promo-section" aria-label="Предложения клуба">
+        <div class="promo-header"><h2 class="promo-title">Предложения</h2></div>
+        <div class="promo-list">
+          <div class="promo-card">
+            <div class="promo-tag">Ресторан −10 %</div>
+            <div class="promo-name">Ужин от шефа по&nbsp;будням</div>
+            <span class="promo-chip">Забронировать столик</span>
+          </div>
+          <div class="promo-card">
+            <div class="promo-tag">Академия · Набор</div>
+            <div class="promo-name">I Love Play Golf для начинающих</div>
+            <span class="promo-chip">Записаться на занятие</span>
+          </div>
+          <div class="promo-card">
+            <div class="promo-tag">Турниры · Симулятор</div>
+            <div class="promo-name">Winter Is Coming Cup</div>
+            <span class="promo-chip">Участвовать</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <span class="nav-item active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 19.5H5.5C4.94772 19.5 4.5 19.0523 4.5 18.5V11.9346C4.5 11.6574 4.61505 11.3926 4.81768 11.2035L11.3177 5.13683C11.7019 4.77824 12.2981 4.77824 12.6823 5.13683L19.1823 11.2035C19.385 11.3926 19.5 11.6574 19.5 11.9346V18.5C19.5 19.0523 19.0523 19.5 18.5 19.5H14.5V14.5H9.5V19.5Z"/></svg>
+        <span class="nav-label">Главная</span>
+      </span>
+      <span class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5C18.1046 5 19 5.89543 19 7V17C19 18.1046 18.1046 19 17 19H7C5.89543 19 5 18.1046 5 17V7C5 5.89543 5.89543 5 7 5H17ZM9 12C8.44772 12 8 12.4477 8 13C8 13.5523 8.44772 14 9 14H13C13.5523 14 14 13.5523 14 13C14 12.4477 13.5523 12 13 12H9ZM9 8C8.44772 8 8 8.44772 8 9C8 9.55228 8.44772 10 9 10H15C15.5523 10 16 9.55228 16 9C16 8.44772 15.5523 8 15 8H9Z"/></svg>
+        <span class="nav-label">Записи</span>
+      </span>
+      <span class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.81449 16.3443C1.7285 14.2884 1.7285 9.71154 2.81449 7.65573C3.0577 7.19534 3.57753 6.99033 4.09596 7.03876C5.49574 7.16951 7.39652 7.66653 9.24028 9.05268C9.43438 9.19861 9.48805 9.4681 9.40127 9.6949C9.23285 10.1351 9 10.9361 9 12C9 13.0639 9.23285 13.8649 9.40127 14.3051C9.48805 14.5319 9.43438 14.8014 9.24028 14.9473C7.39651 16.3335 5.49573 16.8305 4.09596 16.9612C3.57753 17.0097 3.05769 16.8047 2.81449 16.3443Z"/><path d="M21.1855 16.3443C22.2715 14.2884 22.2715 9.71154 21.1855 7.65573C20.9423 7.19534 20.4225 6.99033 19.904 7.03876C18.5043 7.16951 16.6035 7.66653 14.7597 9.05268C14.5656 9.19861 14.512 9.4681 14.5987 9.6949C14.7672 10.1351 15 10.9361 15 12C15 13.0639 14.7672 13.8649 14.5987 14.3051C14.512 14.5319 14.5656 14.8014 14.7597 14.9473C16.6035 16.3335 18.5043 16.8305 19.904 16.9612C20.4225 17.0097 20.9423 16.8047 21.1855 16.3443Z"/><path d="M10.3607 9.8356C10.4411 9.35341 10.8583 9 11.3471 9H12.6529C13.1417 9 13.5589 9.35341 13.6393 9.8356L13.863 11.178C13.9537 11.7222 13.9537 12.2778 13.863 12.822L13.6393 14.1644C13.5589 14.6466 13.1417 15 12.6529 15H11.3471C10.8583 15 10.4411 14.6466 10.3607 14.1644L10.137 12.822C10.0463 12.2778 10.0463 11.7222 10.137 11.178L10.3607 9.8356Z"/></svg>
+        <span class="nav-label">Консьерж</span>
+      </span>
+      <span class="nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="10" r="5"/><path d="M12 15C9.76211 15 7.12357 15.4006 5.87761 17.6365C5.61987 18.099 5.8861 18.6456 6.39622 18.7874C7.45885 19.0829 9.41658 19.5 12 19.5C14.5834 19.5 16.5411 19.0829 17.6038 18.7874C18.1139 18.6456 18.3801 18.099 18.1224 17.6365C16.8764 15.4006 14.2379 15 12 15Z"/></svg>
+        <span class="nav-label">Профиль</span>
+      </span>
+    </nav>
+  </template>
+
+  <script>
+    const tpl = document.getElementById('homeTemplate');
+    const assets = {
+      a: { crest: '../logo.webp', ring: '42deg' },
+      b: { crest: '../logo.webp', ring: '108deg' },
+      c: { crest: '../logo.webp', ring: '176deg' }
+    };
+    const conciergeNotes = [
+      {
+        text: 'На&nbsp;субботу к&nbsp;09:00 обещают дождь. Перенести игру или подготовить симулятор?',
+        actions: ['Перенести', 'Симулятор']
+      },
+      {
+        text: 'В&nbsp;четверг вы заканчиваете игру поздно. Не&nbsp;желаете столик на&nbsp;ужин после игры?',
+        actions: ['Забронировать столик']
+      },
+      {
+        text: 'Обычно вы играете по&nbsp;субботам утром. Закрепить поле на&nbsp;9 января в&nbsp;09:00?',
+        actions: ['Закрепить поле']
+      }
+    ];
+
+    document.querySelectorAll('.app-screen[data-variant]').forEach((screen) => {
+      const cfg = assets[screen.dataset.variant];
+      screen.appendChild(tpl.content.cloneNode(true));
+      screen.querySelector('.club-crest').src = cfg.crest;
+      screen.querySelectorAll('.service-circle').forEach((el) => {
+        el.style.setProperty('--ring-angle', cfg.ring);
+      });
+
+      const cSlider = screen.querySelector('.concierge-slider');
+      const step = 260;
+      const copyWidth = conciergeNotes.length * step;
+      cSlider.innerHTML = Array.from({ length: 3 }, () => conciergeNotes.map((note) => `
+        <article class="concierge-card">
+          <p class="concierge-text">${note.text}</p>
+          <div class="concierge-actions">${note.actions.map((label) => `<span class="concierge-chip">${label}</span>`).join('')}</div>
+        </article>
+      `).join('')).join('');
+      cSlider.scrollLeft = copyWidth;
+
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      let cTicking = false;
+
+      cSlider.addEventListener('scroll', () => {
+        if (cTicking) return;
+        cTicking = true;
+        requestAnimationFrame(() => {
+          const x = cSlider.scrollLeft;
+          if (x < copyWidth || x >= copyWidth * 2) {
+            const wrapped = ((x - copyWidth) % copyWidth + copyWidth) % copyWidth + copyWidth;
+            const delta = wrapped - x;
+            cSlider.scrollLeft = wrapped;
+            startScroll += delta;
+          }
+          cTicking = false;
+        });
+      }, { passive: true });
+
+      cSlider.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        e.preventDefault();
+        dragging = true;
+        startX = e.clientX;
+        startScroll = cSlider.scrollLeft;
+        cSlider.setPointerCapture(e.pointerId);
+        cSlider.style.scrollSnapType = 'none';
+      });
+      cSlider.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        cSlider.scrollLeft = startScroll - (e.clientX - startX);
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        const target = Math.round(cSlider.scrollLeft / step) * step;
+        cSlider.scrollTo({ left: target, behavior: 'smooth' });
+        setTimeout(() => { cSlider.style.scrollSnapType = ''; }, 320);
+      };
+      cSlider.addEventListener('pointerup', endDrag);
+      cSlider.addEventListener('pointercancel', endDrag);
+      cSlider.addEventListener('lostpointercapture', endDrag);
+    });
+  </script>
+</body>
+</html>
